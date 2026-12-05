@@ -1,0 +1,104 @@
+Traceback (most recent call last):
+  File "E:\Trading bot\Trading-Bot-V1.5\src\xauusd_bot\webui\broker_profile.py", line 355, in load
+    data = json.loads(self.path.read_text(encoding="utf-8"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Trading bot\Trading-Bot-V1.5\src\xauusd_bot\webui\broker_profile.py", line 199, in validate_broker_profile
+    if stale_policy not in STALE_QUOTE_POLICIES:
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+            "a position is never carried into the next session"
+    
+ValueError: stale_quote_policy must be 'abort': a position may never be carried into the next session on stale prices
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\Trading bot\Trading-Bot-V1.5\src\xauusd_bot\webui\runner.py", line 417, in get_broker_profile
+    return self.broker_profiles.load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Trading bot\Trading-Bot-V1.5\src\xauusd_bot\webui\broker_profile.py", line 357, in load
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: stored broker simulation profile is invalid: stale_quote_policy must be 'abort': a position may never be carried into the next session on stale prices
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\Trading bot\Trading-Bot-V1.5\src\xauusd_bot\webui\server.py", line 573, in _guard
+    handler(*args)
+    ~~~~~~~^^^^^^^
+  File "E:\Trading bot\Trading-Bot-V1.5\src\xauusd_bot\webui\server.py", line 512, in <lambda>
+    self._guard(lambda: self._send_json(self.runner.get_broker_profile()))
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Trading bot\Trading-Bot-V1.5\src\xauusd_bot\webui\runner.py", line 419, in get_broker_profile
+    raise RunnerConfigError(str(exc)) from exc
+xauusd_bot.webui.runner.RunnerConfigError: stored broker simulation profile is invalid: stale_quote_policy must be 'abort': a position may never be carried into the next session on stale prices
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59488)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59487)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 502, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 468, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 502, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 468, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53324)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 502, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 468, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------

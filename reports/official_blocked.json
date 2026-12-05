@@ -1,0 +1,218 @@
+{
+  "ambiguous_details": [],
+  "bars": 1414772,
+  "candidate_summary": {
+    "accepted": 0,
+    "by_blocker": {},
+    "by_rule_reason": {},
+    "ordered": 0,
+    "rejected": 0,
+    "total": 0
+  },
+  "end": "2026-01-29 23:55:00",
+  "equity_curve": [
+    {
+      "balance": 10000.0,
+      "equity": 10000.0,
+      "open_positions": 0,
+      "time": "2005-01-03 01:05:00"
+    }
+  ],
+  "instrument": "XAUUSD",
+  "label": "OFFICIAL V1 RESULT - BLOCKED by unresolved decisions",
+  "metrics": {
+    "ambiguous_executions": 0,
+    "ambiguous_rate": null,
+    "annual": {},
+    "average_duration_hours": null,
+    "average_duration_seconds": null,
+    "average_loss": null,
+    "average_trade": null,
+    "average_win": null,
+    "bars": 1414772,
+    "breakeven": 0,
+    "by_exit_reason": {},
+    "by_side": {
+      "BUY": {
+        "gross_pnl": 0,
+        "losses": 0,
+        "net_pnl": 0,
+        "profit_factor": null,
+        "trades": 0,
+        "win_rate": null,
+        "wins": 0
+      },
+      "SELL": {
+        "gross_pnl": 0,
+        "losses": 0,
+        "net_pnl": 0,
+        "profit_factor": null,
+        "trades": 0,
+        "win_rate": null,
+        "wins": 0
+      }
+    },
+    "candidates": {
+      "accepted": 0,
+      "by_blocker": {},
+      "by_rule_reason": {},
+      "ordered": 0,
+      "rejected": 0,
+      "total": 0
+    },
+    "cost_breakdown": {
+      "commission": 0,
+      "slippage": 0,
+      "spread": 0,
+      "swap": 0
+    },
+    "cost_model": {
+      "commission_per_lot": null,
+      "slippage_price": null,
+      "spread_pips": 3.0,
+      "spread_price": 0.3,
+      "swap": "unmodelled"
+    },
+    "cycles": 1238,
+    "exits_by_reason": {},
+    "final_balance": 10000.0,
+    "gap_fills": 0,
+    "gross_profit": 0,
+    "initial_balance": 10000.0,
+    "input_price_series": "bid",
+    "largest_loss": null,
+    "largest_win": null,
+    "losses": 0,
+    "max_balance_drawdown": {
+      "amount": 0.0,
+      "percent": 0.0
+    },
+    "max_consecutive_losses": 0,
+    "max_consecutive_wins": 0,
+    "max_drawdown": {
+      "amount": 0.0,
+      "percent": 0.0
+    },
+    "max_equity_drawdown": {
+      "amount": 0.0,
+      "percent": 0.0
+    },
+    "monthly": {},
+    "net_profit": 0,
+    "orders": {
+      "cancelled_end_of_data": 0,
+      "cancelled_refresh": 0,
+      "expired_unfilled": 0,
+      "filled": 0,
+      "placed": 0
+    },
+    "profit_factor": null,
+    "profit_factor_defined": false,
+    "reconciliation": {
+      "all_checks_pass": true,
+      "costs_breakdown_matches_total": true,
+      "final_balance_matches_net": true,
+      "net_equals_gross_minus_costs": true,
+      "trades_match_outcomes": true
+    },
+    "return_percent": 0.0,
+    "reward_to_risk": null,
+    "same_bar_policy": "stop_first",
+    "total_costs": 0,
+    "trades": 0,
+    "trades_per_year": 0.0,
+    "win_rate": null,
+    "wins": 0,
+    "years": 21.0705
+  },
+  "missing_settings": [
+    "strategy.confluence_tolerance_pips",
+    "strategy.confluence_entry_reference",
+    "strategy.line_credit_ownership"
+  ],
+  "order_events": [],
+  "performance_valid": false,
+  "settings": {
+    "account": {
+      "contract_size": 100.0,
+      "initial_balance": 10000.0
+    },
+    "backtest": {
+      "development": [
+        "2005-01-01",
+        "2014-12-31"
+      ],
+      "input_price_series": "bid",
+      "out_of_sample": [
+        "2020-01-01",
+        "2026-01-30"
+      ],
+      "overnight_rule": "disabled",
+      "overnight_rule_reason": "broker server timezone and market close schedule are not established",
+      "same_bar_policy": "stop_first",
+      "validation": [
+        "2015-01-01",
+        "2019-12-31"
+      ]
+    },
+    "costs": {
+      "commission_per_lot": null,
+      "complete": false,
+      "modelled": {
+        "commission": false,
+        "slippage": false,
+        "spread": true,
+        "swap": false
+      },
+      "slippage_price": null,
+      "spread_price": 0.3,
+      "swap_per_lot_per_night": null
+    },
+    "data": {
+      "base_csv": "data/xauusd_m5.csv",
+      "base_timeframe": "M5"
+    },
+    "execution": {
+      "broker_server_close_time": null,
+      "broker_server_timezone": null,
+      "eod_close_enabled": false,
+      "live_trading_enabled": false,
+      "mode": "simulation",
+      "mt5": {
+        "magic": 0,
+        "path": null,
+        "symbol": "XAUUSD"
+      }
+    },
+    "instrument": "XAUUSD",
+    "orders": {
+      "buy_offset_price": 0.5,
+      "lot_size": 0.01,
+      "max_open_positions": 2,
+      "max_pending_orders": 4,
+      "sell_offset_price": 0.5,
+      "stop_loss_pips": 60.0,
+      "take_profit_pips": 60.0
+    },
+    "price_decimals": 2,
+    "strategy": {
+      "confluence_entry_reference": null,
+      "confluence_tolerance_pips": null,
+      "line_credit_ownership": null,
+      "order_sides": null,
+      "refresh_position_policy": "close_all"
+    }
+  },
+  "start": "2005-01-03 01:05:00",
+  "trades": [],
+  "warnings": [
+    "Commission is NOT modelled (no broker schedule configured).",
+    "Slippage is NOT modelled (assumed zero on market exits).",
+    "Swap is NOT modelled.",
+    "The overnight-flat rule was NOT simulated: broker server timezone and market close schedule are not established.",
+    "The CSV is treated as BID; the ask side is reconstructed with the configured fixed spread.",
+    "Unresolved settings blocked execution for this run: strategy.confluence_tolerance_pips, strategy.confluence_entry_reference, strategy.line_credit_ownership",
+    "These figures are not a strategy performance estimate.",
+    "Cost model incomplete: results are cost-assumption-based, not a broker-verified net result."
+  ]
+}

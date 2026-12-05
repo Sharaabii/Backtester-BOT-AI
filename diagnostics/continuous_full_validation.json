@@ -1,0 +1,158 @@
+{
+  "six_year_2005_05_07_2011_12_25": {
+    "status": "COMPLETED",
+    "seconds": 20.5,
+    "bars": 172712,
+    "trades": 285,
+    "net_profit": -255.837,
+    "return_percent": -2.5584,
+    "max_equity_drawdown": {
+      "amount": 264.59,
+      "percent": 2.6456
+    },
+    "exits": {
+      "CYCLE_REFRESH": 4,
+      "EOD_SESSION_CLOSE": 43,
+      "STOP_LOSS": 134,
+      "TAKE_PROFIT": 104
+    },
+    "eod": {
+      "eod_events": 1672,
+      "regular_closes": 1659,
+      "early_closes": 13,
+      "events_without_exposure": 1286,
+      "data_gaps_without_position": 0,
+      "stale_quotes_rejected": 0,
+      "eod_aborts": 0,
+      "flat_events": 386,
+      "quote_age_seconds": {
+        "samples": 1672,
+        "max": 0.0,
+        "non_zero": 0
+      }
+    },
+    "calendar": {
+      "timezone": "America/New_York",
+      "open_time": "18:00",
+      "close_time": "17:00",
+      "buffer_minutes": 15,
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "daily_breaks": [],
+      "max_quote_age_seconds": 0.0,
+      "stale_quote_policy": "abort",
+      "use_us_market_rules": true,
+      "rule_years": [
+        2000,
+        2100
+      ],
+      "holidays": 988,
+      "early_closes": 246,
+      "explicit_entries": 0,
+      "label": "SIMULATED / NOT VERIFIED AGAINST A REAL BROKER"
+    },
+    "calendar_fingerprint": "1439e24aa66aa51f96dd638068f37a6aecee18d9f223b5f08e7908d67f877572",
+    "orders": {
+      "placed": 1235,
+      "filled": 285,
+      "cancelled_refresh": 74,
+      "cancelled_session_close": 876,
+      "session_flat_events": 386,
+      "session_flat_positions_closed": 43,
+      "eod_events": 1672,
+      "eod_regular": 1659,
+      "eod_early": 13,
+      "eod_no_exposure": 1286,
+      "eod_data_gap_no_position": 0,
+      "eod_stale_rejected": 0,
+      "eod_aborts": 0,
+      "eod_positions_closed": 43,
+      "eod_pending_cancelled": 876,
+      "cancelled_end_of_data": 0,
+      "expired_unfilled": 0
+    }
+  },
+  "continuous_full_2005_01_02_2026_11_20": {
+    "status": "COMPLETED",
+    "seconds": 63.4,
+    "bars": 536067,
+    "trades": 1036,
+    "net_profit": -723.322,
+    "return_percent": -7.2332,
+    "max_equity_drawdown": {
+      "amount": 729.713,
+      "percent": 7.2961
+    },
+    "exits": {
+      "CYCLE_REFRESH": 16,
+      "EOD_SESSION_CLOSE": 100,
+      "STOP_LOSS": 495,
+      "TAKE_PROFIT": 425
+    },
+    "eod": {
+      "eod_events": 5510,
+      "regular_closes": 5465,
+      "early_closes": 45,
+      "events_without_exposure": 4250,
+      "data_gaps_without_position": 4,
+      "stale_quotes_rejected": 0,
+      "eod_aborts": 0,
+      "flat_events": 1257,
+      "quote_age_seconds": {
+        "samples": 5510,
+        "max": 12600.0,
+        "non_zero": 4
+      }
+    },
+    "calendar": {
+      "timezone": "America/New_York",
+      "open_time": "18:00",
+      "close_time": "17:00",
+      "buffer_minutes": 15,
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "daily_breaks": [],
+      "max_quote_age_seconds": 0.0,
+      "stale_quote_policy": "abort",
+      "use_us_market_rules": true,
+      "rule_years": [
+        2000,
+        2100
+      ],
+      "holidays": 988,
+      "early_closes": 246,
+      "explicit_entries": 0,
+      "label": "SIMULATED / NOT VERIFIED AGAINST A REAL BROKER"
+    },
+    "calendar_fingerprint": "1439e24aa66aa51f96dd638068f37a6aecee18d9f223b5f08e7908d67f877572",
+    "orders": {
+      "placed": 4163,
+      "filled": 1036,
+      "cancelled_refresh": 238,
+      "cancelled_session_close": 2889,
+      "session_flat_events": 1257,
+      "session_flat_positions_closed": 100,
+      "eod_events": 5510,
+      "eod_regular": 5465,
+      "eod_early": 45,
+      "eod_no_exposure": 4250,
+      "eod_data_gap_no_position": 4,
+      "eod_stale_rejected": 0,
+      "eod_aborts": 0,
+      "eod_positions_closed": 100,
+      "eod_pending_cancelled": 2883,
+      "cancelled_end_of_data": 0,
+      "expired_unfilled": 0
+    }
+  }
+}

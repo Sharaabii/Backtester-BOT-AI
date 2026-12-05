@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>XAUUSD Backtest Terminal</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">XAU</span>
+          <span class="brand-text">
+            <strong>Backtest Terminal</strong>
+            <small>XAUUSD &middot; local</small>
+          </span>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-item" data-route="dashboard" href="#/dashboard">
+            <span class="nav-dot"></span>Dashboard
+          </a>
+          <a class="nav-item" data-route="new" href="#/new">
+            <span class="nav-dot"></span>Manual Backtest
+          </a>
+          <a class="nav-item" data-route="history" href="#/history">
+            <span class="nav-dot"></span>History
+          </a>
+          <a class="nav-item" data-route="compare" href="#/compare">
+            <span class="nav-dot"></span>Compare
+          </a>
+          <a class="nav-item" data-route="broker" href="#/broker">
+            <span class="nav-dot"></span>Broker Simulation
+          </a>
+          <a class="nav-item" data-route="about" href="#/about">
+            <span class="nav-dot"></span>Settings &amp; About
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="live-pill" id="live-pill" hidden>
+            <span class="live-dot"></span><span id="live-text">run active</span>
+          </div>
+          <p class="sidebar-note">
+            Loopback only &middot; 127.0.0.1<br />
+            Experimental runs &mdash; not official results.
+          </p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="subtitle"></p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-ghost" id="refresh-button" type="button">Refresh</button>
+            <a class="btn btn-primary" href="#/new">New backtest</a>
+          </div>
+        </header>
+
+        <div id="banner" class="banner" hidden></div>
+        <div id="view" class="view" aria-live="polite"></div>
+
+        <footer class="footer">
+          <span>Closed-trade counts come from the engine's trade log only.</span>
+          <span id="footer-build"></span>
+        </footer>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

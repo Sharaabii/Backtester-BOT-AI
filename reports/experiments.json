@@ -1,0 +1,1940 @@
+{
+  "cost_sensitivity": [
+    {
+      "ambiguous_executions": 6,
+      "bars": 644313,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": 0.119834,
+      "gross_profit": 86.4,
+      "label": "cost|spread=0",
+      "losses": 360,
+      "max_balance_drawdown": {
+        "amount": 129.13,
+        "percent": 1.2913
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 132.67,
+        "percent": 1.3264
+      },
+      "net_profit": 86.4,
+      "opportunities": {
+        "accepted": 4420,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 181,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1590,
+        "rejected": 3642,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 1.0425,
+      "return_percent": 0.864,
+      "spread_pips": 0.0,
+      "spread_price": 0.0,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 0.0,
+      "trades": 721,
+      "trades_per_year": 72.169,
+      "win_rate": 0.5007,
+      "wins": 361
+    },
+    {
+      "ambiguous_executions": 6,
+      "bars": 644313,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.170306,
+      "gross_profit": 21.35,
+      "label": "cost|spread=0.2",
+      "losses": 374,
+      "max_balance_drawdown": {
+        "amount": 194.45,
+        "percent": 1.9445
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 198.76,
+        "percent": 1.9871
+      },
+      "net_profit": -122.45,
+      "opportunities": {
+        "accepted": 4421,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 180,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1591,
+        "rejected": 3641,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.9428,
+      "return_percent": -1.2245,
+      "spread_pips": 2.0,
+      "spread_price": 0.2,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 143.8,
+      "trades": 719,
+      "trades_per_year": 71.969,
+      "win_rate": 0.4798,
+      "wins": 345
+    },
+    {
+      "ambiguous_executions": 6,
+      "bars": 644313,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.230209,
+      "gross_profit": 50.11,
+      "label": "cost|spread=0.3",
+      "losses": 377,
+      "max_balance_drawdown": {
+        "amount": 224.8,
+        "percent": 2.248
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 229.21,
+        "percent": 2.2916
+      },
+      "net_profit": -165.29,
+      "opportunities": {
+        "accepted": 4421,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 180,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1591,
+        "rejected": 3641,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.9234,
+      "return_percent": -1.6529,
+      "spread_pips": 3.0,
+      "spread_price": 0.3,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 215.4,
+      "trades": 718,
+      "trades_per_year": 71.869,
+      "win_rate": 0.4749,
+      "wins": 341
+    },
+    {
+      "ambiguous_executions": 6,
+      "bars": 644313,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.541229,
+      "gross_profit": -29.52,
+      "label": "cost|spread=0.5",
+      "losses": 394,
+      "max_balance_drawdown": {
+        "amount": 399.52,
+        "percent": 3.9952
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 401.92,
+        "percent": 4.0182
+      },
+      "net_profit": -387.52,
+      "opportunities": {
+        "accepted": 4421,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 180,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1591,
+        "rejected": 3641,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8287,
+      "return_percent": -3.8752,
+      "spread_pips": 5.0,
+      "spread_price": 0.5,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 358.0,
+      "trades": 716,
+      "trades_per_year": 71.669,
+      "win_rate": 0.4497,
+      "wins": 322
+    },
+    {
+      "ambiguous_executions": 7,
+      "bars": 644313,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.957997,
+      "gross_profit": -112.02,
+      "label": "cost|spread=0.8",
+      "losses": 416,
+      "max_balance_drawdown": {
+        "amount": 691.22,
+        "percent": 6.9122
+      },
+      "max_consecutive_losses": 13,
+      "max_equity_drawdown": {
+        "amount": 693.62,
+        "percent": 6.9345
+      },
+      "net_profit": -679.22,
+      "opportunities": {
+        "accepted": 4424,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 177,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1591,
+        "rejected": 3638,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.7166,
+      "return_percent": -6.7922,
+      "spread_pips": 8.0,
+      "spread_price": 0.8,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 567.2,
+      "trades": 709,
+      "trades_per_year": 70.968,
+      "win_rate": 0.4133,
+      "wins": 293
+    }
+  ],
+  "decision_values": {
+    "confluence_entry_reference": [
+      "monthly",
+      "weekly",
+      "midpoint"
+    ],
+    "confluence_tolerance_pips": [
+      20.0,
+      25.0,
+      30.0
+    ],
+    "line_credit_ownership": [
+      "monthly",
+      "weekly",
+      "both"
+    ]
+  },
+  "development_grid": [
+    {
+      "ambiguous_executions": 13,
+      "bars": 644313,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.436313,
+      "gross_profit": -95.01,
+      "label": "dev|tol=20|ref=monthly|own=monthly",
+      "line_credit_ownership": "monthly",
+      "losses": 379,
+      "max_balance_drawdown": {
+        "amount": 316.11,
+        "percent": 3.1611
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 316.11,
+        "percent": 3.1611
+      },
+      "net_profit": -304.11,
+      "opportunities": {
+        "accepted": 4452,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 534
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 324,
+          "REJECTED_STANDALONE_WEEKLY": 3471,
+          "VALID_CONFLUENCE": 1184,
+          "VALID_STANDALONE_MONTHLY": 3802
+        },
+        "ordered": 1589,
+        "rejected": 4329,
+        "total": 8781
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.857,
+      "return_percent": -3.0411,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 209.1,
+      "trades": 697,
+      "trades_per_year": 69.767,
+      "win_rate": 0.4562,
+      "wins": 318
+    },
+    {
+      "ambiguous_executions": 12,
+      "bars": 644313,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.432557,
+      "gross_profit": -105.25,
+      "label": "dev|tol=20|ref=monthly|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 431,
+      "max_balance_drawdown": {
+        "amount": 354.65,
+        "percent": 3.5465
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 355.69,
+        "percent": 3.5569
+      },
+      "net_profit": -343.45,
+      "opportunities": {
+        "accepted": 4685,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 289,
+          "WEEKLY_ALREADY_USED": 12
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 324,
+          "REJECTED_STANDALONE_WEEKLY": 3471,
+          "VALID_CONFLUENCE": 1184,
+          "VALID_STANDALONE_MONTHLY": 3802
+        },
+        "ordered": 1646,
+        "rejected": 4096,
+        "total": 8781
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8594,
+      "return_percent": -3.4345,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 238.2,
+      "trades": 794,
+      "trades_per_year": 79.476,
+      "win_rate": 0.4572,
+      "wins": 363
+    },
+    {
+      "ambiguous_executions": 13,
+      "bars": 644313,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.420302,
+      "gross_profit": -83.61,
+      "label": "dev|tol=20|ref=monthly|own=both",
+      "line_credit_ownership": "both",
+      "losses": 377,
+      "max_balance_drawdown": {
+        "amount": 304.11,
+        "percent": 3.0411
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 304.11,
+        "percent": 3.0411
+      },
+      "net_profit": -292.11,
+      "opportunities": {
+        "accepted": 4445,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 532,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 324,
+          "REJECTED_STANDALONE_WEEKLY": 3471,
+          "VALID_CONFLUENCE": 1184,
+          "VALID_STANDALONE_MONTHLY": 3802
+        },
+        "ordered": 1586,
+        "rejected": 4336,
+        "total": 8781
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8619,
+      "return_percent": -2.9211,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 208.5,
+      "trades": 695,
+      "trades_per_year": 69.567,
+      "win_rate": 0.4576,
+      "wins": 318
+    },
+    {
+      "ambiguous_executions": 11,
+      "bars": 644313,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.348129,
+      "gross_profit": -33.45,
+      "label": "dev|tol=20|ref=weekly|own=monthly",
+      "line_credit_ownership": "monthly",
+      "losses": 373,
+      "max_balance_drawdown": {
+        "amount": 254.78,
+        "percent": 2.5478
+      },
+      "max_consecutive_losses": 14,
+      "max_equity_drawdown": {
+        "amount": 257.18,
+        "percent": 2.5712
+      },
+      "net_profit": -241.95,
+      "opportunities": {
+        "accepted": 4452,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 534
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 324,
+          "REJECTED_STANDALONE_WEEKLY": 3471,
+          "VALID_CONFLUENCE": 1184,
+          "VALID_STANDALONE_MONTHLY": 3802
+        },
+        "ordered": 1586,
+        "rejected": 4329,
+        "total": 8781
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8853,
+      "return_percent": -2.4195,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 208.5,
+      "trades": 695,
+      "trades_per_year": 69.567,
+      "win_rate": 0.4633,
+      "wins": 322
+    },
+    {
+      "ambiguous_executions": 10,
+      "bars": 644313,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.272254,
+      "gross_profit": 22.03,
+      "label": "dev|tol=20|ref=weekly|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 421,
+      "max_balance_drawdown": {
+        "amount": 344.8,
+        "percent": 3.448
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 350.29,
+        "percent": 3.5021
+      },
+      "net_profit": -216.17,
+      "opportunities": {
+        "accepted": 4684,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 291,
+          "WEEKLY_ALREADY_USED": 11
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 324,
+          "REJECTED_STANDALONE_WEEKLY": 3471,
+          "VALID_CONFLUENCE": 1184,
+          "VALID_STANDALONE_MONTHLY": 3802
+        },
+        "ordered": 1643,
+        "rejected": 4097,
+        "total": 8781
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.9099,
+      "return_percent": -2.1617,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 238.2,
+      "trades": 794,
+      "trades_per_year": 79.476,
+      "win_rate": 0.4698,
+      "wins": 373
+    },
+    {
+      "ambiguous_executions": 11,
+      "bars": 644313,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.334791,
+      "gross_profit": -24.18,
+      "label": "dev|tol=20|ref=weekly|own=both",
+      "line_credit_ownership": "both",
+      "losses": 372,
+      "max_balance_drawdown": {
+        "amount": 250.87,
+        "percent": 2.5087
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 255.28,
+        "percent": 2.5522
+      },
+      "net_profit": -232.68,
+      "opportunities": {
+        "accepted": 4446,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 532,
+          "WEEKLY_ALREADY_USED": 8
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 324,
+          "REJECTED_STANDALONE_WEEKLY": 3471,
+          "VALID_CONFLUENCE": 1184,
+          "VALID_STANDALONE_MONTHLY": 3802
+        },
+        "ordered": 1585,
+        "rejected": 4335,
+        "total": 8781
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8891,
+      "return_percent": -2.3268,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 208.5,
+      "trades": 695,
+      "trades_per_year": 69.567,
+      "win_rate": 0.4647,
+      "wins": 323
+    },
+    {
+      "ambiguous_executions": 11,
+      "bars": 644313,
+      "confluence_entry_reference": "midpoint",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.4025,
+      "gross_profit": -71.34,
+      "label": "dev|tol=20|ref=midpoint|own=monthly",
+      "line_credit_ownership": "monthly",
+      "losses": 378,
+      "max_balance_drawdown": {
+        "amount": 292.97,
+        "percent": 2.9297
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 292.97,
+        "percent": 2.9297
+      },
+      "net_profit": -280.14,
+      "opportunities": {
+        "accepted": 4453,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 533
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 324,
+          "REJECTED_STANDALONE_WEEKLY": 3471,
+          "VALID_CONFLUENCE": 1184,
+          "VALID_STANDALONE_MONTHLY": 3802
+        },
+        "ordered": 1588,
+        "rejected": 4328,
+        "total": 8781
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8677,
+      "return_percent": -2.8014,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 208.8,
+      "trades": 696,
+      "trades_per_year": 69.667,
+      "win_rate": 0.4569,
+      "wins": 318
+    },
+    {
+      "ambiguous_executions": 10,
+      "bars": 644313,
+      "confluence_entry_reference": "midpoint",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.337264,
+      "gross_profit": -29.55,
+      "label": "dev|tol=20|ref=midpoint|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 427,
+      "max_balance_drawdown": {
+        "amount": 342.94,
+        "percent": 3.4294
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 344.47,
+        "percent": 3.4447
+      },
+      "net_profit": -267.45,
+      "opportunities": {
+        "accepted": 4685,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 289,
+          "WEEKLY_ALREADY_USED": 12
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 324,
+          "REJECTED_STANDALONE_WEEKLY": 3471,
+          "VALID_CONFLUENCE": 1184,
+          "VALID_STANDALONE_MONTHLY": 3802
+        },
+        "ordered": 1641,
+        "rejected": 4096,
+        "total": 8781
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8888,
+      "return_percent": -2.6745,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 237.9,
+      "trades": 793,
+      "trades_per_year": 79.376,
+      "win_rate": 0.4615,
+      "wins": 366
+    },
+    {
+      "ambiguous_executions": 11,
+      "bars": 644313,
+      "confluence_entry_reference": "midpoint",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.393007,
+      "gross_profit": -64.64,
+      "label": "dev|tol=20|ref=midpoint|own=both",
+      "line_credit_ownership": "both",
+      "losses": 377,
+      "max_balance_drawdown": {
+        "amount": 285.97,
+        "percent": 2.8597
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 285.97,
+        "percent": 2.8597
+      },
+      "net_profit": -273.14,
+      "opportunities": {
+        "accepted": 4446,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 531,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 324,
+          "REJECTED_STANDALONE_WEEKLY": 3471,
+          "VALID_CONFLUENCE": 1184,
+          "VALID_STANDALONE_MONTHLY": 3802
+        },
+        "ordered": 1587,
+        "rejected": 4335,
+        "total": 8781
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8703,
+      "return_percent": -2.7314,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 208.5,
+      "trades": 695,
+      "trades_per_year": 69.567,
+      "win_rate": 0.4576,
+      "wins": 318
+    },
+    {
+      "ambiguous_executions": 12,
+      "bars": 644313,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.354753,
+      "gross_profit": -36.52,
+      "label": "dev|tol=25|ref=monthly|own=monthly",
+      "line_credit_ownership": "monthly",
+      "losses": 360,
+      "max_balance_drawdown": {
+        "amount": 260.62,
+        "percent": 2.6062
+      },
+      "max_consecutive_losses": 8,
+      "max_equity_drawdown": {
+        "amount": 260.62,
+        "percent": 2.6062
+      },
+      "net_profit": -236.62,
+      "opportunities": {
+        "accepted": 4349,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 472
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 489,
+          "REJECTED_STANDALONE_WEEKLY": 3086,
+          "VALID_CONFLUENCE": 1218,
+          "VALID_STANDALONE_MONTHLY": 3603
+        },
+        "ordered": 1568,
+        "rejected": 4047,
+        "total": 8396
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8823,
+      "return_percent": -2.3662,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 200.1,
+      "trades": 667,
+      "trades_per_year": 66.764,
+      "win_rate": 0.4603,
+      "wins": 307
+    },
+    {
+      "ambiguous_executions": 10,
+      "bars": 644313,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.326818,
+      "gross_profit": -20.65,
+      "label": "dev|tol=25|ref=monthly|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 413,
+      "max_balance_drawdown": {
+        "amount": 277.34,
+        "percent": 2.7734
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 277.71,
+        "percent": 2.7771
+      },
+      "net_profit": -251.65,
+      "opportunities": {
+        "accepted": 4598,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 213,
+          "WEEKLY_ALREADY_USED": 10
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 489,
+          "REJECTED_STANDALONE_WEEKLY": 3086,
+          "VALID_CONFLUENCE": 1218,
+          "VALID_STANDALONE_MONTHLY": 3603
+        },
+        "ordered": 1643,
+        "rejected": 3798,
+        "total": 8396
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8918,
+      "return_percent": -2.5165,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 231.0,
+      "trades": 770,
+      "trades_per_year": 77.074,
+      "win_rate": 0.4636,
+      "wins": 357
+    },
+    {
+      "ambiguous_executions": 12,
+      "bars": 644313,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.337774,
+      "gross_profit": -25.12,
+      "label": "dev|tol=25|ref=monthly|own=both",
+      "line_credit_ownership": "both",
+      "losses": 358,
+      "max_balance_drawdown": {
+        "amount": 248.62,
+        "percent": 2.4862
+      },
+      "max_consecutive_losses": 8,
+      "max_equity_drawdown": {
+        "amount": 248.62,
+        "percent": 2.4862
+      },
+      "net_profit": -224.62,
+      "opportunities": {
+        "accepted": 4344,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 469,
+          "WEEKLY_ALREADY_USED": 8
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 489,
+          "REJECTED_STANDALONE_WEEKLY": 3086,
+          "VALID_CONFLUENCE": 1218,
+          "VALID_STANDALONE_MONTHLY": 3603
+        },
+        "ordered": 1568,
+        "rejected": 4052,
+        "total": 8396
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8876,
+      "return_percent": -2.2462,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 199.5,
+      "trades": 665,
+      "trades_per_year": 66.564,
+      "win_rate": 0.4617,
+      "wins": 307
+    },
+    {
+      "ambiguous_executions": 9,
+      "bars": 644313,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.362979,
+      "gross_profit": -42.07,
+      "label": "dev|tol=25|ref=weekly|own=monthly",
+      "line_credit_ownership": "monthly",
+      "losses": 359,
+      "max_balance_drawdown": {
+        "amount": 273.3,
+        "percent": 2.733
+      },
+      "max_consecutive_losses": 13,
+      "max_equity_drawdown": {
+        "amount": 275.7,
+        "percent": 2.7563
+      },
+      "net_profit": -242.47,
+      "opportunities": {
+        "accepted": 4348,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 473
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 489,
+          "REJECTED_STANDALONE_WEEKLY": 3086,
+          "VALID_CONFLUENCE": 1218,
+          "VALID_STANDALONE_MONTHLY": 3603
+        },
+        "ordered": 1565,
+        "rejected": 4048,
+        "total": 8396
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8804,
+      "return_percent": -2.4247,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 200.4,
+      "trades": 668,
+      "trades_per_year": 66.864,
+      "win_rate": 0.4626,
+      "wins": 309
+    },
+    {
+      "ambiguous_executions": 7,
+      "bars": 644313,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.247104,
+      "gross_profit": 40.73,
+      "label": "dev|tol=25|ref=weekly|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 406,
+      "max_balance_drawdown": {
+        "amount": 300.17,
+        "percent": 3.0017
+      },
+      "max_consecutive_losses": 12,
+      "max_equity_drawdown": {
+        "amount": 304.58,
+        "percent": 3.0451
+      },
+      "net_profit": -190.27,
+      "opportunities": {
+        "accepted": 4598,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 214,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 489,
+          "REJECTED_STANDALONE_WEEKLY": 3086,
+          "VALID_CONFLUENCE": 1218,
+          "VALID_STANDALONE_MONTHLY": 3603
+        },
+        "ordered": 1639,
+        "rejected": 3798,
+        "total": 8396
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.9176,
+      "return_percent": -1.9027,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 231.0,
+      "trades": 770,
+      "trades_per_year": 77.074,
+      "win_rate": 0.4727,
+      "wins": 364
+    },
+    {
+      "ambiguous_executions": 9,
+      "bars": 644313,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.373639,
+      "gross_profit": -48.97,
+      "label": "dev|tol=25|ref=weekly|own=both",
+      "line_credit_ownership": "both",
+      "losses": 358,
+      "max_balance_drawdown": {
+        "amount": 279.3,
+        "percent": 2.793
+      },
+      "max_consecutive_losses": 13,
+      "max_equity_drawdown": {
+        "amount": 281.7,
+        "percent": 2.8163
+      },
+      "net_profit": -248.47,
+      "opportunities": {
+        "accepted": 4344,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 470,
+          "WEEKLY_ALREADY_USED": 7
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 489,
+          "REJECTED_STANDALONE_WEEKLY": 3086,
+          "VALID_CONFLUENCE": 1218,
+          "VALID_STANDALONE_MONTHLY": 3603
+        },
+        "ordered": 1565,
+        "rejected": 4052,
+        "total": 8396
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8771,
+      "return_percent": -2.4847,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 199.5,
+      "trades": 665,
+      "trades_per_year": 66.564,
+      "win_rate": 0.4617,
+      "wins": 307
+    },
+    {
+      "ambiguous_executions": 10,
+      "bars": 644313,
+      "confluence_entry_reference": "midpoint",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.51042,
+      "gross_profit": -140.35,
+      "label": "dev|tol=25|ref=midpoint|own=monthly",
+      "line_credit_ownership": "monthly",
+      "losses": 369,
+      "max_balance_drawdown": {
+        "amount": 371.28,
+        "percent": 3.7128
+      },
+      "max_consecutive_losses": 12,
+      "max_equity_drawdown": {
+        "amount": 376.57,
+        "percent": 3.7657
+      },
+      "net_profit": -340.45,
+      "opportunities": {
+        "accepted": 4353,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 468
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 489,
+          "REJECTED_STANDALONE_WEEKLY": 3086,
+          "VALID_CONFLUENCE": 1218,
+          "VALID_STANDALONE_MONTHLY": 3603
+        },
+        "ordered": 1570,
+        "rejected": 4043,
+        "total": 8396
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8346,
+      "return_percent": -3.4045,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 200.1,
+      "trades": 667,
+      "trades_per_year": 66.764,
+      "win_rate": 0.4468,
+      "wins": 298
+    },
+    {
+      "ambiguous_executions": 8,
+      "bars": 644313,
+      "confluence_entry_reference": "midpoint",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.353815,
+      "gross_profit": -41.33,
+      "label": "dev|tol=25|ref=midpoint|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 415,
+      "max_balance_drawdown": {
+        "amount": 320.83,
+        "percent": 3.2083
+      },
+      "max_consecutive_losses": 12,
+      "max_equity_drawdown": {
+        "amount": 322.36,
+        "percent": 3.2236
+      },
+      "net_profit": -271.73,
+      "opportunities": {
+        "accepted": 4599,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 212,
+          "WEEKLY_ALREADY_USED": 10
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 489,
+          "REJECTED_STANDALONE_WEEKLY": 3086,
+          "VALID_CONFLUENCE": 1218,
+          "VALID_STANDALONE_MONTHLY": 3603
+        },
+        "ordered": 1639,
+        "rejected": 3797,
+        "total": 8396
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8834,
+      "return_percent": -2.7173,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 230.4,
+      "trades": 768,
+      "trades_per_year": 76.874,
+      "win_rate": 0.4596,
+      "wins": 353
+    },
+    {
+      "ambiguous_executions": 10,
+      "bars": 644313,
+      "confluence_entry_reference": "midpoint",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.521762,
+      "gross_profit": -147.25,
+      "label": "dev|tol=25|ref=midpoint|own=both",
+      "line_credit_ownership": "both",
+      "losses": 368,
+      "max_balance_drawdown": {
+        "amount": 377.28,
+        "percent": 3.7728
+      },
+      "max_consecutive_losses": 12,
+      "max_equity_drawdown": {
+        "amount": 382.57,
+        "percent": 3.8257
+      },
+      "net_profit": -346.45,
+      "opportunities": {
+        "accepted": 4348,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 465,
+          "WEEKLY_ALREADY_USED": 8
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 489,
+          "REJECTED_STANDALONE_WEEKLY": 3086,
+          "VALID_CONFLUENCE": 1218,
+          "VALID_STANDALONE_MONTHLY": 3603
+        },
+        "ordered": 1570,
+        "rejected": 4048,
+        "total": 8396
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8312,
+      "return_percent": -3.4645,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 199.2,
+      "trades": 664,
+      "trades_per_year": 66.464,
+      "win_rate": 0.4458,
+      "wins": 296
+    },
+    {
+      "ambiguous_executions": 11,
+      "bars": 644313,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.435793,
+      "gross_profit": -86.5,
+      "label": "dev|tol=30|ref=monthly|own=monthly",
+      "line_credit_ownership": "monthly",
+      "losses": 349,
+      "max_balance_drawdown": {
+        "amount": 302.43,
+        "percent": 3.0243
+      },
+      "max_consecutive_losses": 8,
+      "max_equity_drawdown": {
+        "amount": 302.43,
+        "percent": 3.0243
+      },
+      "net_profit": -277.6,
+      "opportunities": {
+        "accepted": 4224,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 386
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1537,
+        "rejected": 3838,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8581,
+      "return_percent": -2.776,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 191.1,
+      "trades": 637,
+      "trades_per_year": 63.761,
+      "win_rate": 0.4521,
+      "wins": 288
+    },
+    {
+      "ambiguous_executions": 9,
+      "bars": 644313,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.426264,
+      "gross_profit": -89.9,
+      "label": "dev|tol=30|ref=monthly|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 389,
+      "max_balance_drawdown": {
+        "amount": 303.5,
+        "percent": 3.035
+      },
+      "max_consecutive_losses": 10,
+      "max_equity_drawdown": {
+        "amount": 306.18,
+        "percent": 3.0618
+      },
+      "net_profit": -303.5,
+      "opportunities": {
+        "accepted": 4424,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 177,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1596,
+        "rejected": 3638,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8616,
+      "return_percent": -3.035,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 213.6,
+      "trades": 712,
+      "trades_per_year": 71.268,
+      "win_rate": 0.4537,
+      "wins": 323
+    },
+    {
+      "ambiguous_executions": 11,
+      "bars": 644313,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.427044,
+      "gross_profit": -80.8,
+      "label": "dev|tol=30|ref=monthly|own=both",
+      "line_credit_ownership": "both",
+      "losses": 348,
+      "max_balance_drawdown": {
+        "amount": 296.43,
+        "percent": 2.9643
+      },
+      "max_consecutive_losses": 8,
+      "max_equity_drawdown": {
+        "amount": 296.43,
+        "percent": 2.9643
+      },
+      "net_profit": -271.6,
+      "opportunities": {
+        "accepted": 4219,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 385,
+          "WEEKLY_ALREADY_USED": 6
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1537,
+        "rejected": 3843,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8607,
+      "return_percent": -2.716,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 190.8,
+      "trades": 636,
+      "trades_per_year": 63.661,
+      "win_rate": 0.4528,
+      "wins": 288
+    },
+    {
+      "ambiguous_executions": 7,
+      "bars": 644313,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.381997,
+      "gross_profit": -52.56,
+      "label": "dev|tol=30|ref=weekly|own=monthly",
+      "line_credit_ownership": "monthly",
+      "losses": 345,
+      "max_balance_drawdown": {
+        "amount": 263.69,
+        "percent": 2.6369
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 266.09,
+        "percent": 2.6603
+      },
+      "net_profit": -244.86,
+      "opportunities": {
+        "accepted": 4221,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 389
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1533,
+        "rejected": 3841,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8755,
+      "return_percent": -2.4486,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 192.3,
+      "trades": 641,
+      "trades_per_year": 64.161,
+      "win_rate": 0.4618,
+      "wins": 296
+    },
+    {
+      "ambiguous_executions": 6,
+      "bars": 644313,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.230209,
+      "gross_profit": 50.11,
+      "label": "dev|tol=30|ref=weekly|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 377,
+      "max_balance_drawdown": {
+        "amount": 224.8,
+        "percent": 2.248
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 229.21,
+        "percent": 2.2916
+      },
+      "net_profit": -165.29,
+      "opportunities": {
+        "accepted": 4421,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 180,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1591,
+        "rejected": 3641,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.9234,
+      "return_percent": -1.6529,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 215.4,
+      "trades": 718,
+      "trades_per_year": 71.869,
+      "win_rate": 0.4749,
+      "wins": 341
+    },
+    {
+      "ambiguous_executions": 7,
+      "bars": 644313,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.401972,
+      "gross_profit": -65.16,
+      "label": "dev|tol=30|ref=weekly|own=both",
+      "line_credit_ownership": "both",
+      "losses": 345,
+      "max_balance_drawdown": {
+        "amount": 275.69,
+        "percent": 2.7569
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 278.09,
+        "percent": 2.7802
+      },
+      "net_profit": -256.86,
+      "opportunities": {
+        "accepted": 4216,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 388,
+          "WEEKLY_ALREADY_USED": 6
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1533,
+        "rejected": 3846,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8694,
+      "return_percent": -2.5686,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 191.7,
+      "trades": 639,
+      "trades_per_year": 63.961,
+      "win_rate": 0.4601,
+      "wins": 294
+    },
+    {
+      "ambiguous_executions": 8,
+      "bars": 644313,
+      "confluence_entry_reference": "midpoint",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.577082,
+      "gross_profit": -175.67,
+      "label": "dev|tol=30|ref=midpoint|own=monthly",
+      "line_credit_ownership": "monthly",
+      "losses": 354,
+      "max_balance_drawdown": {
+        "amount": 383.87,
+        "percent": 3.8387
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 384.16,
+        "percent": 3.8416
+      },
+      "net_profit": -365.87,
+      "opportunities": {
+        "accepted": 4230,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 380
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1533,
+        "rejected": 3832,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8162,
+      "return_percent": -3.6587,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 190.2,
+      "trades": 634,
+      "trades_per_year": 63.461,
+      "win_rate": 0.4416,
+      "wins": 280
+    },
+    {
+      "ambiguous_executions": 7,
+      "bars": 644313,
+      "confluence_entry_reference": "midpoint",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.441368,
+      "gross_profit": -100.23,
+      "label": "dev|tol=30|ref=midpoint|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 388,
+      "max_balance_drawdown": {
+        "amount": 324.93,
+        "percent": 3.2493
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 324.93,
+        "percent": 3.2493
+      },
+      "net_profit": -312.93,
+      "opportunities": {
+        "accepted": 4424,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 177,
+          "WEEKLY_ALREADY_USED": 9
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1589,
+        "rejected": 3638,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8572,
+      "return_percent": -3.1293,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 212.7,
+      "trades": 709,
+      "trades_per_year": 70.968,
+      "win_rate": 0.4528,
+      "wins": 321
+    },
+    {
+      "ambiguous_executions": 8,
+      "bars": 644313,
+      "confluence_entry_reference": "midpoint",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2014-12-31 18:45:00",
+      "expectancy": -0.597896,
+      "gross_profit": -188.27,
+      "label": "dev|tol=30|ref=midpoint|own=both",
+      "line_credit_ownership": "both",
+      "losses": 354,
+      "max_balance_drawdown": {
+        "amount": 395.87,
+        "percent": 3.9587
+      },
+      "max_consecutive_losses": 11,
+      "max_equity_drawdown": {
+        "amount": 396.16,
+        "percent": 3.9616
+      },
+      "net_profit": -377.87,
+      "opportunities": {
+        "accepted": 4225,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 379,
+          "WEEKLY_ALREADY_USED": 6
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 700,
+          "REJECTED_STANDALONE_WEEKLY": 2752,
+          "VALID_CONFLUENCE": 1139,
+          "VALID_STANDALONE_MONTHLY": 3471
+        },
+        "ordered": 1533,
+        "rejected": 3837,
+        "total": 8062
+      },
+      "performance_valid": true,
+      "period": "development",
+      "profit_factor": 0.8102,
+      "return_percent": -3.7787,
+      "start": "2005-01-03 01:05:00",
+      "total_costs": 189.6,
+      "trades": 632,
+      "trades_per_year": 63.261,
+      "win_rate": 0.4399,
+      "wins": 278
+    }
+  ],
+  "fixed_assumptions": {
+    "account": {
+      "contract_size": 100.0,
+      "initial_balance": 10000.0
+    },
+    "costs": {
+      "commission_per_lot": null,
+      "complete": false,
+      "modelled": {
+        "commission": false,
+        "slippage": false,
+        "spread": true,
+        "swap": false
+      },
+      "slippage_price": null,
+      "spread_price": 0.3,
+      "swap_per_lot_per_night": null
+    },
+    "input_price_series": "bid",
+    "orders": {
+      "buy_offset_price": 0.5,
+      "lot_size": 0.01,
+      "max_open_positions": 2,
+      "max_pending_orders": 4,
+      "sell_offset_price": 0.5,
+      "stop_loss_pips": 60.0,
+      "take_profit_pips": 60.0
+    },
+    "overnight_rule": "disabled",
+    "same_bar_policy": "stop_first"
+  },
+  "generated_at": "2026-11-21T14:44:20",
+  "instrument": "XAUUSD",
+  "out_of_sample": {
+    "ambiguous_executions": 16,
+    "bars": 421365,
+    "confluence_entry_reference": "weekly",
+    "confluence_tolerance_pips": 30.0,
+    "end": "2026-01-30 23:55:00",
+    "expectancy": 0.042751,
+    "gross_profit": 170.69,
+    "label": "oos|tol=30|ref=weekly|own=weekly",
+    "line_credit_ownership": "weekly",
+    "losses": 246,
+    "max_balance_drawdown": {
+      "amount": 163.98,
+      "percent": 1.6378
+    },
+    "max_consecutive_losses": 8,
+    "max_equity_drawdown": {
+      "amount": 166.71,
+      "percent": 1.665
+    },
+    "net_profit": 21.29,
+    "opportunities": {
+      "accepted": 2901,
+      "by_blocker": {
+        "MONTHLY_ALREADY_USED": 185,
+        "WEEKLY_ALREADY_USED": 8
+      },
+      "by_rule_reason": {
+        "AMBIGUOUS_CONFLUENCE": 83,
+        "REJECTED_STANDALONE_WEEKLY": 2255,
+        "VALID_CONFLUENCE": 753,
+        "VALID_STANDALONE_MONTHLY": 2341
+      },
+      "ordered": 1002,
+      "rejected": 2531,
+      "total": 5432
+    },
+    "performance_valid": true,
+    "period": "out_of_sample",
+    "profit_factor": 1.0145,
+    "return_percent": 0.2129,
+    "start": "2020-01-02 06:00:00",
+    "total_costs": 149.4,
+    "trades": 498,
+    "trades_per_year": 81.934,
+    "win_rate": 0.506,
+    "wins": 252
+  },
+  "periods": {
+    "development": [
+      "2005-01-01",
+      "2014-12-31"
+    ],
+    "input_price_series": "bid",
+    "out_of_sample": [
+      "2020-01-01",
+      "2026-01-30"
+    ],
+    "overnight_rule": "disabled",
+    "overnight_rule_reason": "broker server timezone and market close schedule are not established",
+    "same_bar_policy": "stop_first",
+    "validation": [
+      "2015-01-01",
+      "2019-12-31"
+    ]
+  },
+  "selected_on_validation": {
+    "ambiguous_executions": 1,
+    "bars": 349370,
+    "confluence_entry_reference": "weekly",
+    "confluence_tolerance_pips": 30.0,
+    "end": "2019-12-31 20:45:00",
+    "expectancy": -0.469198,
+    "gross_profit": -54.82,
+    "label": "val|tol=30|ref=weekly|own=weekly",
+    "line_credit_ownership": "weekly",
+    "losses": 174,
+    "max_balance_drawdown": {
+      "amount": 188.52,
+      "percent": 1.8841
+    },
+    "max_consecutive_losses": 8,
+    "max_equity_drawdown": {
+      "amount": 193.54,
+      "percent": 1.9339
+    },
+    "net_profit": -152.02,
+    "opportunities": {
+      "accepted": 2144,
+      "by_blocker": {
+        "MONTHLY_ALREADY_USED": 67,
+        "WEEKLY_ALREADY_USED": 7
+      },
+      "by_rule_reason": {
+        "AMBIGUOUS_CONFLUENCE": 437,
+        "REJECTED_STANDALONE_WEEKLY": 1207,
+        "VALID_CONFLUENCE": 555,
+        "VALID_STANDALONE_MONTHLY": 1663
+      },
+      "ordered": 761,
+      "rejected": 1718,
+      "total": 3862
+    },
+    "performance_valid": true,
+    "period": "validation",
+    "profit_factor": 0.8516,
+    "return_percent": -1.5202,
+    "start": "2015-01-02 09:00:00",
+    "total_costs": 97.2,
+    "trades": 324,
+    "trades_per_year": 64.88,
+    "win_rate": 0.463,
+    "wins": 150
+  },
+  "selection_notes": [
+    "These are exploratory experiments on real historical data. No combination is an approved strategy until the three decisions are confirmed by the strategy owner.",
+    "Ranking uses the development period only. The shortlist is then confirmed on the validation period, and the out-of-sample period is reported once for the single combination that won validation.",
+    "Selecting the best of many combinations and then reporting that same period is in-sample optimisation, not independent evidence.",
+    "0 of 5 shortlisted combinations were net-positive in validation; parameter stability is judged from the full grid, not from the winner."
+  ],
+  "validation_shortlist": [
+    {
+      "ambiguous_executions": 1,
+      "bars": 349370,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 30.0,
+      "end": "2019-12-31 20:45:00",
+      "expectancy": -0.469198,
+      "gross_profit": -54.82,
+      "label": "val|tol=30|ref=weekly|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 174,
+      "max_balance_drawdown": {
+        "amount": 188.52,
+        "percent": 1.8841
+      },
+      "max_consecutive_losses": 8,
+      "max_equity_drawdown": {
+        "amount": 193.54,
+        "percent": 1.9339
+      },
+      "net_profit": -152.02,
+      "opportunities": {
+        "accepted": 2144,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 67,
+          "WEEKLY_ALREADY_USED": 7
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 437,
+          "REJECTED_STANDALONE_WEEKLY": 1207,
+          "VALID_CONFLUENCE": 555,
+          "VALID_STANDALONE_MONTHLY": 1663
+        },
+        "ordered": 761,
+        "rejected": 1718,
+        "total": 3862
+      },
+      "performance_valid": true,
+      "period": "validation",
+      "profit_factor": 0.8516,
+      "return_percent": -1.5202,
+      "start": "2015-01-02 09:00:00",
+      "total_costs": 97.2,
+      "trades": 324,
+      "trades_per_year": 64.88,
+      "win_rate": 0.463,
+      "wins": 150
+    },
+    {
+      "ambiguous_executions": 1,
+      "bars": 349370,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2019-12-31 20:45:00",
+      "expectancy": -0.498256,
+      "gross_profit": -72.76,
+      "label": "val|tol=25|ref=weekly|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 199,
+      "max_balance_drawdown": {
+        "amount": 229.68,
+        "percent": 2.2954
+      },
+      "max_consecutive_losses": 7,
+      "max_equity_drawdown": {
+        "amount": 232.93,
+        "percent": 2.3279
+      },
+      "net_profit": -182.86,
+      "opportunities": {
+        "accepted": 2288,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 97,
+          "WEEKLY_ALREADY_USED": 7
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 263,
+          "REJECTED_STANDALONE_WEEKLY": 1448,
+          "VALID_CONFLUENCE": 670,
+          "VALID_STANDALONE_MONTHLY": 1722
+        },
+        "ordered": 788,
+        "rejected": 1815,
+        "total": 4103
+      },
+      "performance_valid": true,
+      "period": "validation",
+      "profit_factor": 0.8431,
+      "return_percent": -1.8286,
+      "start": "2015-01-02 09:00:00",
+      "total_costs": 110.1,
+      "trades": 367,
+      "trades_per_year": 73.491,
+      "win_rate": 0.4578,
+      "wins": 168
+    },
+    {
+      "ambiguous_executions": 1,
+      "bars": 349370,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2019-12-31 20:45:00",
+      "expectancy": -0.536015,
+      "gross_profit": -95.35,
+      "label": "val|tol=20|ref=weekly|own=weekly",
+      "line_credit_ownership": "weekly",
+      "losses": 220,
+      "max_balance_drawdown": {
+        "amount": 255.64,
+        "percent": 2.5533
+      },
+      "max_consecutive_losses": 5,
+      "max_equity_drawdown": {
+        "amount": 261.09,
+        "percent": 2.6068
+      },
+      "net_profit": -216.55,
+      "opportunities": {
+        "accepted": 2398,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 121,
+          "WEEKLY_ALREADY_USED": 8
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 128,
+          "REJECTED_STANDALONE_WEEKLY": 1686,
+          "VALID_CONFLUENCE": 708,
+          "VALID_STANDALONE_MONTHLY": 1819
+        },
+        "ordered": 814,
+        "rejected": 1943,
+        "total": 4341
+      },
+      "performance_valid": true,
+      "period": "validation",
+      "profit_factor": 0.8315,
+      "return_percent": -2.1655,
+      "start": "2015-01-02 09:00:00",
+      "total_costs": 121.2,
+      "trades": 404,
+      "trades_per_year": 80.9,
+      "win_rate": 0.4554,
+      "wins": 184
+    },
+    {
+      "ambiguous_executions": 1,
+      "bars": 349370,
+      "confluence_entry_reference": "monthly",
+      "confluence_tolerance_pips": 25.0,
+      "end": "2019-12-31 20:45:00",
+      "expectancy": -0.700265,
+      "gross_profit": -136.09,
+      "label": "val|tol=25|ref=monthly|own=both",
+      "line_credit_ownership": "both",
+      "losses": 189,
+      "max_balance_drawdown": {
+        "amount": 259.18,
+        "percent": 2.5871
+      },
+      "max_consecutive_losses": 8,
+      "max_equity_drawdown": {
+        "amount": 264.97,
+        "percent": 2.6439
+      },
+      "net_profit": -238.09,
+      "opportunities": {
+        "accepted": 2168,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 217,
+          "WEEKLY_ALREADY_USED": 7
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 263,
+          "REJECTED_STANDALONE_WEEKLY": 1448,
+          "VALID_CONFLUENCE": 670,
+          "VALID_STANDALONE_MONTHLY": 1722
+        },
+        "ordered": 767,
+        "rejected": 1935,
+        "total": 4103
+      },
+      "performance_valid": true,
+      "period": "validation",
+      "profit_factor": 0.7861,
+      "return_percent": -2.3809,
+      "start": "2015-01-02 09:00:00",
+      "total_costs": 102.0,
+      "trades": 340,
+      "trades_per_year": 68.084,
+      "win_rate": 0.4441,
+      "wins": 151
+    },
+    {
+      "ambiguous_executions": 1,
+      "bars": 349370,
+      "confluence_entry_reference": "weekly",
+      "confluence_tolerance_pips": 20.0,
+      "end": "2019-12-31 20:45:00",
+      "expectancy": -0.506082,
+      "gross_profit": -75.22,
+      "label": "val|tol=20|ref=weekly|own=both",
+      "line_credit_ownership": "both",
+      "losses": 198,
+      "max_balance_drawdown": {
+        "amount": 229.81,
+        "percent": 2.294
+      },
+      "max_consecutive_losses": 7,
+      "max_equity_drawdown": {
+        "amount": 235.9,
+        "percent": 2.3539
+      },
+      "net_profit": -184.72,
+      "opportunities": {
+        "accepted": 2246,
+        "by_blocker": {
+          "MONTHLY_ALREADY_USED": 275,
+          "WEEKLY_ALREADY_USED": 6
+        },
+        "by_rule_reason": {
+          "AMBIGUOUS_CONFLUENCE": 128,
+          "REJECTED_STANDALONE_WEEKLY": 1686,
+          "VALID_CONFLUENCE": 708,
+          "VALID_STANDALONE_MONTHLY": 1819
+        },
+        "ordered": 785,
+        "rejected": 2095,
+        "total": 4341
+      },
+      "performance_valid": true,
+      "period": "validation",
+      "profit_factor": 0.8403,
+      "return_percent": -1.8472,
+      "start": "2015-01-02 09:00:00",
+      "total_costs": 109.5,
+      "trades": 365,
+      "trades_per_year": 73.09,
+      "win_rate": 0.4575,
+      "wins": 167
+    }
+  ]
+}

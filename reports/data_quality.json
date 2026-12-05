@@ -1,0 +1,55 @@
+{
+  "coverage_percent_24x5": 87.32,
+  "duplicate_examples": [],
+  "duplicate_timestamps": 0,
+  "duration_days": 7903.694444444444,
+  "first_timestamp": "2004-06-11 07:15:00",
+  "gap_count": 27563,
+  "instrument": "XAUUSD",
+  "invalid_examples": [],
+  "invalid_ohlc_records": 0,
+  "largest_gaps": [
+    {
+      "duration_hours": 776.167,
+      "from": "2025-09-12 23:45:00",
+      "missing_bars": 9313,
+      "to": "2025-10-15 07:55:00"
+    },
+    {
+      "duration_hours": 220.583,
+      "from": "2026-01-13 14:15:00",
+      "missing_bars": 2646,
+      "to": "2026-01-22 18:50:00"
+    }
+  ],
+  "last_timestamp": "2026-01-30 23:55:00",
+  "missing_bars_estimate": 832814,
+  "nominal_step_seconds": 300.0,
+  "non_monotonic_pairs": 0,
+  "notes": [
+    "The file contains one price series only. Its quote side (bid, ask or last) is not recorded in the file; the engine therefore reconstructs the other side from a configured spread.",
+    "No tick or M1 data is available here, so same-bar intrabar sequencing cannot be resolved from the data itself; the backtest uses the documented 'stop_first' conservative rule and counts every ambiguous bar.",
+    "Missing-bar counts assume a continuous 24x5 market and are an estimate, not a broker session audit."
+  ],
+  "price_range": {
+    "max_close": 5593.63,
+    "max_high": 5597.6,
+    "min_close": 381.3,
+    "min_low": 381.1
+  },
+  "price_series": "bid",
+  "source": "E:\\AI Work\\Trading Bot V1\\data\\xauusd_m5.csv",
+  "spread_information_available": false,
+  "timeframe": "M5",
+  "timestamp_convention": "naive timestamps; treated as UTC by the engine. The originating broker server timezone is NOT established, so the true UTC offset is unknown.",
+  "total_candles": 1443451,
+  "weekday_counts": {
+    "Friday": 282949,
+    "Monday": 285230,
+    "Thursday": 291081,
+    "Tuesday": 291103,
+    "Wednesday": 293088
+  },
+  "weekend_candles": 0,
+  "zero_range_candles": 34194
+}

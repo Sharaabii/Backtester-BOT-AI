@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xauusd-bot"
+version = "0.1.0"
+description = "Causal streaming XAUUSD backtester for Dynamic Monthly and Monthly+Weekly confluence levels."
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+    # IANA timezone database. Windows has no system tzdata, so the EOD session
+    # calendar (America/New_York, DST-aware) fails without this.
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+xauusd-bot = "xauusd_bot.main:main"
+xauusd-analyze-run = "xauusd_bot.systems.analysis_cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["xauusd_bot*"]
+
+[tool.setuptools.package-data]
+xauusd_bot = ["webui/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

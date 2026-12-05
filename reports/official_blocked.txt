@@ -1,0 +1,54 @@
+Backtest XAUUSD  2005-01-03 01:05:00 -> 2026-01-29 23:55:00
+Base candles: 1414772  (21.07 years)  cycles: 1238
+
+--- P/L ---
+Initial balance        10,000.00
+Final balance          10,000.00
+Gross P/L              0
+Total costs            0  {'spread': 0, 'commission': 0, 'slippage': 0, 'swap': 0}
+Net P/L                0
+Return                 0.00 %
+
+--- Trades ---
+Trades 0  wins 0  losses 0  breakeven 0
+Win rate               n/a
+Average win / loss     n/a / n/a
+Reward to risk         n/a
+Profit factor          n/a
+Largest win / loss     n/a / n/a
+Consecutive wins/loss  0 / 0
+Average duration (h)   n/a
+Trades per year        0.00
+
+--- Risk ---
+Max balance drawdown   {'amount': 0.0, 'percent': 0.0}
+Max equity drawdown    {'amount': 0.0, 'percent': 0.0}
+Ambiguous executions   0  (rate n/a)
+
+--- Activity ---
+Candidates             {'total': 0, 'accepted': 0, 'rejected': 0, 'ordered': 0, 'by_rule_reason': {}, 'by_blocker': {}}
+Orders                 {'placed': 0, 'filled': 0, 'cancelled_refresh': 0, 'cancelled_end_of_data': 0, 'expired_unfilled': 0}
+Exits                  {}
+
+--- Long / short ---
+  BUY: {'trades': 0, 'wins': 0, 'losses': 0, 'net_pnl': 0, 'gross_pnl': 0, 'win_rate': None, 'profit_factor': None}
+  SELL: {'trades': 0, 'wins': 0, 'losses': 0, 'net_pnl': 0, 'gross_pnl': 0, 'win_rate': None, 'profit_factor': None}
+
+Reconciliation: {'trades_match_outcomes': True, 'final_balance_matches_net': True, 'net_equals_gross_minus_costs': True, 'costs_breakdown_matches_total': True, 'all_checks_pass': True}
+
+UNRESOLVED SETTINGS - these figures are not a strategy estimate:
+  - strategy.confluence_tolerance_pips
+  - strategy.confluence_entry_reference
+  - strategy.line_credit_ownership
+
+Warnings:
+  - Commission is NOT modelled (no broker schedule configured).
+  - Slippage is NOT modelled (assumed zero on market exits).
+  - Swap is NOT modelled.
+  - The overnight-flat rule was NOT simulated: broker server timezone and market close schedule are not established.
+  - The CSV is treated as BID; the ask side is reconstructed with the configured fixed spread.
+  - Unresolved settings blocked execution for this run: strategy.confluence_tolerance_pips, strategy.confluence_entry_reference, strategy.line_credit_ownership
+  - These figures are not a strategy performance estimate.
+  - Cost model incomplete: results are cost-assumption-based, not a broker-verified net result.
+
+JSON report written to reports\official_blocked.json

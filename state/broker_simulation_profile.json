@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "profile_name": "Hypothetical XAUUSD session profile",
+  "profile_status": "HYPOTHETICAL_NOT_BROKER_VERIFIED",
+  "simulation_only": true,
+  "account": {
+    "currency": "USD",
+    "initial_balance": 10000.0,
+    "contract_size_oz_per_lot": 100.0,
+    "leverage": 100.0
+  },
+  "session": {
+    "enabled": true,
+    "timezone": "America/New_York",
+    "close_time": "17:00",
+    "flat_buffer_minutes": 15,
+    "close_days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "cancel_pending_before_close": true,
+    "open_time": "18:00",
+    "daily_breaks": [],
+    "max_quote_age_seconds": 0,
+    "stale_quote_policy": "close_at_last_quote",
+    "calendar": {
+      "use_us_market_rules": true,
+      "rule_start_year": 2000,
+      "rule_end_year": 2100,
+      "holidays": [],
+      "early_closes": []
+    }
+  },
+  "costs": {
+    "spread_fallback_price": 0.3,
+    "commission_round_turn_per_lot": null,
+    "slippage_price_per_market_exit": null,
+    "swap_long_per_lot_per_night": null,
+    "swap_short_per_lot_per_night": null,
+    "rollover_time": "17:00",
+    "rollover_timezone": "America/New_York",
+    "rollover_days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "triple_swap_weekday": 2,
+    "triple_swap_multiplier": 3.0
+  },
+  "warnings": [
+    "All values in this profile are hypothetical simulation assumptions, not verified broker terms.",
+    "100 oz per lot and 1:100 leverage are unverified assumptions; leverage is informational only and does not enforce margin calls or stop-out.",
+    "The 17:00 America/New_York session close is a synthetic schedule inferred from the dataset session gaps, not verified broker hours.",
+    "Blank commission, slippage and swap fields are not modelled. Bid/Ask historical spread is already embedded and is not charged again."
+  ]
+}

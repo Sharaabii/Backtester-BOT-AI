@@ -1,0 +1,613 @@
+"""Historical backtest engine.
+
+One chronological pass. At every bar the strategy sees only levels from periods
+that closed at or before that bar's open, so no completed-but-later candle can
+influence a decision. The same ``Strategy`` object that serves paper replay
+produces every candidate; there is no simplified second strategy.
+
+The replay is deterministic: the same candles and settings always produce the
+same trade log, byte for byte after JSON serialisation.
+"""
+
+from __future__ import annotations
+
+import csv
+from bisect import bisect_right
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+from typing import Iterable, Sequence
+from .market_data import BidAskCandle
+
+
+from .broker import ExitPriceBasis, PaperBroker
+from .confluence import CandidateKind
+from .config import Settings
+from .levels import LevelSet, compute_levels
+from .market_data import Candle, Timeframe, aggregate, completed_periods
+from .metrics import compute_metrics
+from .orders import PendingOrder
+from .state import BotState
+from .strategy import Strategy
+
+
+class BacktestError(ValueError):
+    """Raised when a replay cannot be run with the supplied data."""
+
+
+@dataclass
+class PreparedData:
+    """Aggregated level timelines for a whole history, reusable across runs."""
+
+    monthly_sets: list[LevelSet]
+    monthly_ends: list[datetime]
+    weekly_sets: list[LevelSet]
+    weekly_ends: list[datetime]
+
+
+@dataclass
+class BacktestResult:
+    instrument: str
+    settings: dict[str, object]
+    start: str | None
+    end: str | None
+    bars: int
+    cycles: list[dict[str, object]] = field(default_factory=list)
+    evaluations: list[dict[str, object]] = field(default_factory=list)
+    order_events: list[dict[str, object]] = field(default_factory=list)
+    trades: list[ClosedTrade] = field(default_factory=list)
+    metrics: dict[str, object] = field(default_factory=dict)
+    equity_curve: list[dict[str, object]] = field(default_factory=list)
+    ambiguous_details: list[dict[str, object]] = field(default_factory=list)
+    missing_settings: tuple[str, ...] = ()
+    performance_valid: bool = False
+    warnings: tuple[str, ...] = ()
+    label: str = ""
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "label": self.label,
+            "instrument": self.instrument,
+            "settings": self.settings,
+            "start": self.start,
+            "end": self.end,
+            "bars": self.bars,
+            "cycles": self.cycles,
+            "evaluations": self.evaluations,
+            "order_events": self.order_events,
+            "trades": [trade.to_dict() for trade in self.trades],
+            "metrics": self.metrics,
+            "equity_curve": self.equity_curve,
+            "ambiguous_details": self.ambiguous_details,
+            "missing_settings": list(self.missing_settings),
+            "performance_valid": self.performance_valid,
+            "warnings": list(self.warnings),
+        }
+
+    def summary(self) -> dict[str, object]:
+        """Compact per-period record used by the experiments table."""
+        metrics = self.metrics
+        return {
+            "label": self.label,
+            "start": self.start,
+            "end": self.end,
+            "bars": self.bars,
+            "trades": metrics.get("trades"),
+            "wins": metrics.get("wins"),
+            "losses": metrics.get("losses"),
+            "win_rate": metrics.get("win_rate"),
+            "gross_profit": metrics.get("gross_profit"),
+            "total_costs": metrics.get("total_costs"),
+            "net_profit": metrics.get("net_profit"),
+            "return_percent": metrics.get("return_percent"),
+            "profit_factor": metrics.get("profit_factor"),
+            "max_balance_drawdown": metrics.get("max_balance_drawdown"),
+            "max_equity_drawdown": metrics.get("max_equity_drawdown"),
+            "max_consecutive_losses": metrics.get("max_consecutive_losses"),
+            "expectancy": metrics.get("average_trade"),
+            "trades_per_year": metrics.get("trades_per_year"),
+            "ambiguous_executions": metrics.get("ambiguous_executions"),
+            "opportunities": metrics.get("candidates"),
+            "performance_valid": self.performance_valid,
+        }
+
+
+def prepare_data(candles: Sequence[Candle], settings: Settings) -> PreparedData:
+    """Aggregate the *whole* history once, so sub-period runs keep warm-up."""
+    if not candles:
+        raise BacktestError("no candles available")
+    monthly_bars = aggregate(candles, Timeframe.MONTHLY)
+    weekly_bars = aggregate(candles, Timeframe.WEEKLY)
+    monthly_pairs = completed_periods(monthly_bars, Timeframe.MONTHLY)
+    weekly_pairs = completed_periods(weekly_bars, Timeframe.WEEKLY)
+    return PreparedData(
+        monthly_sets=[compute_levels(candle, Timeframe.MONTHLY, settings.instrument) for _, candle in monthly_pairs],
+        monthly_ends=[end for end, _ in monthly_pairs],
+        weekly_sets=[compute_levels(candle, Timeframe.WEEKLY, settings.instrument) for _, candle in weekly_pairs],
+        weekly_ends=[end for end, _ in weekly_pairs],
+    )
+
+
+def _consume_line_credits(
+    state: BotState, order: PendingOrder, settings: Settings
+) -> None:
+    """Consume lines only on execution, never on placement."""
+    if order.kind == CandidateKind.STANDALONE_MONTHLY.value:
+        if order.monthly_level_id:
+            state.mark_line_used(
+                order.monthly_level_id, order.order_id, order.cycle_id, order.side
+            )
+        return
+    if order.kind != CandidateKind.CONFLUENCE.value:
+        return
+    ownership = (settings.strategy.line_credit_ownership or "").lower()
+    if ownership in ("monthly", "both") and order.monthly_level_id:
+        state.mark_line_used(
+            order.monthly_level_id, order.order_id, order.cycle_id, order.side
+        )
+    if ownership in ("weekly", "both") and order.weekly_level_id:
+        state.mark_line_used(
+            order.weekly_level_id, order.order_id, order.cycle_id, order.side
+                )
+
+
+def _cost_warnings(settings: Settings, *, real_mode: bool = False) -> list[str]:
+    warnings: list[str] = []
+    modelled = settings.costs.modelled()
+    if not modelled["spread"]:
+        warnings.append(
+            "Spread is NOT modelled (explicitly zero): results are optimistic "
+            "and cannot be described as net real-world performance."
+        )
+    if not modelled["commission"]:
+        warnings.append("Commission is NOT modelled (no broker schedule configured).")
+    if not modelled["slippage"]:
+        warnings.append("Slippage is NOT modelled (assumed zero on market exits).")
+    if not modelled["swap"]:
+        warnings.append("Swap is NOT modelled.")
+    if settings.backtest.overnight_rule != "enforced":
+        warnings.append(
+            "The overnight-flat rule was NOT simulated: "
+            + settings.backtest.overnight_rule_reason
+            + "."
+        )
+    series = settings.backtest.input_price_series
+
+    def _bidask_warning() -> str:
+        return (
+            "Historical Bid and Ask OHLC are used directly: the spread is embedded "
+            "in those quotes and the configured fixed spread is never charged a "
+            "second time."
+        )
+
+    if series == "bid":
+        if real_mode:
+            warnings.append(_bidask_warning())
+        else:
+            warnings.append(
+                "The CSV is treated as BID; the ask side is reconstructed with the "
+                "configured fixed spread."
+            )
+    elif series == "ask":
+        if real_mode:
+            warnings.append(_bidask_warning())
+        else:
+            warnings.append(
+                "The CSV is treated as ASK; the bid side is reconstructed with the "
+                "configured fixed spread."
+            )
+    elif series == "mid":
+        if real_mode:
+            warnings.append(_bidask_warning())
+        else:
+            warnings.append(
+                "The CSV is treated as MID; both sides are reconstructed with the "
+                "configured fixed spread."
+            )
+    return warnings
+
+
+def run_simulation(
+    candles: Sequence[Candle],
+    settings: Settings,
+    *,
+    start: datetime | None = None,
+    end: datetime | None = None,
+    prepared: PreparedData | None = None,
+    all_candles: Sequence[Candle] | None = None,
+    label: str = "",
+) -> BacktestResult:
+    universe = all_candles if all_candles is not None else candles
+    base = sorted(
+        (
+            candle
+            for candle in candles
+            if (start is None or candle.open_time >= start)
+            and (end is None or candle.open_time <= end)
+        ),
+        key=lambda candle: candle.open_time,
+    )
+    if not base:
+        raise BacktestError("no candles in the requested range")
+
+    # The broker executes one quote type per run; reject a mixed pipeline
+    # here so the reported cost/data warnings describe the executed path.
+    if len({isinstance(candle, BidAskCandle) for candle in base}) > 1:
+        raise BacktestError(
+            "mixed Candle and BidAskCandle input is not supported in one run; "
+            "use one quote type per data set"
+        )
+
+    levels = prepared if prepared is not None else prepare_data(universe, settings)
+
+    strategy = Strategy(settings)
+    broker = PaperBroker(settings)
+    state = BotState(instrument=settings.instrument)
+
+    first_is_bidask = isinstance(base[0], BidAskCandle)
+
+    result = BacktestResult(
+        instrument=settings.instrument,
+        settings=settings.to_dict(),
+        start=base[0].open_time.isoformat(sep=" "),
+        end=base[-1].open_time.isoformat(sep=" "),
+        bars=len(base),
+        missing_settings=settings.missing_settings(),
+        performance_valid=not settings.missing_settings(),
+        warnings=tuple(_cost_warnings(settings, real_mode=first_is_bidask)),
+        label=label,
+    )
+    initial_balance = settings.account.initial_balance
+    result.equity_curve.append(
+        {
+            "time": base[0].open_time.isoformat(sep=" "),
+            "balance": round(initial_balance, 6),
+            "equity": round(initial_balance, 6),
+            "open_positions": 0,
+        }
+    )
+
+    monthly_index = bisect_right(levels.monthly_ends, base[0].open_time) - 1
+    weekly_index = bisect_right(levels.weekly_ends, base[0].open_time) - 1
+    current_pair: tuple[str, str] | None = None
+
+    order_stats = {
+        "placed": 0,
+        "filled": 0,
+        "cancelled_refresh": 0,
+        "cancelled_end_of_data": 0,
+        "expired_unfilled": 0,
+    }
+    exit_reasons: Counter[str] = Counter()
+
+    def record_trade(trade: ClosedTrade) -> None:
+        result.trades.append(trade)
+        exit_reasons[trade.exit_reason] += 1
+        result.equity_curve.append(
+            {
+                "time": trade.exit_time.isoformat(sep=" "),
+                "balance": round(broker.balance, 6),
+                "equity": round(broker.balance, 6),
+                "open_positions": broker.size(),
+            }
+        )
+        result.order_events.append(
+            {
+                "action": "CLOSED",
+                "time": trade.exit_time.isoformat(sep=" "),
+                "order_id": trade.order_id,
+                "reason": trade.exit_reason,
+                "price": trade.exit_price,
+                "gross_pnl": round(trade.gross_pnl, 6),
+                "net_pnl": round(trade.net_pnl, 6),
+                "ambiguous": trade.ambiguous,
+            }
+        )
+
+    for bar in base:
+        when = bar.open_time
+        while (
+            monthly_index + 1 < len(levels.monthly_ends)
+            and levels.monthly_ends[monthly_index + 1] <= when
+        ):
+            monthly_index += 1
+        while (
+            weekly_index + 1 < len(levels.weekly_ends)
+            and levels.weekly_ends[weekly_index + 1] <= when
+        ):
+            weekly_index += 1
+
+        monthly = levels.monthly_sets[monthly_index] if monthly_index >= 0 else None
+        weekly = levels.weekly_sets[weekly_index] if weekly_index >= 0 else None
+
+        if monthly is not None and weekly is not None:
+            pair = (monthly.period, weekly.period)
+            if pair != current_pair:
+                current_pair = pair
+                cycle = strategy.evaluate_levels(
+                    monthly, weekly, when, state, market_price=bar.open
+                )
+                result.cycles.append(cycle.to_dict())
+
+                order_by_candidate: dict[str, dict[str, object]] = {}
+
+                if cycle.refresh is not None:
+                    for order_id in cycle.refresh.cancelled_order_ids:
+                        if order_id in broker._pending:  # noqa: SLF001 - deterministic replay
+                            broker.cancel_order(order_id)
+                            order_stats["cancelled_refresh"] += 1
+                            result.order_events.append(
+                                {
+                                    "action": "CANCELLED",
+                                    "time": when.isoformat(sep=" "),
+                                    "order_id": order_id,
+                                    "reason": "CYCLE_REFRESH",
+                                }
+                            )
+                        state.remove_order(order_id)
+                    for ticket in cycle.refresh.close_position_tickets:
+                        trade = broker.close_position(
+                            ticket, bar.open, when, "CYCLE_REFRESH", candle=bar, price_basis=ExitPriceBasis.OPEN
+                        )
+                        if trade is not None:
+                            record_trade(trade)
+
+                strategy.record_cycle(state, cycle)
+                if cycle.order_plan is not None:
+                    for order in cycle.order_plan.orders:
+                        broker.place_limit_order(order)
+                        state.broker_orders[order.order_id] = order.order_id
+                        order_stats["placed"] += 1
+                        order_by_candidate[order.candidate_key] = {
+                            "order_id": order.order_id,
+                            "side": order.side,
+                            "entry_price": order.entry_price,
+                            "stop_loss": order.stop_loss,
+                            "take_profit": order.take_profit,
+                            "reference_price": order.reference_price,
+                        }
+                        result.order_events.append(
+                            {
+                                "action": "PLACED",
+                                "time": when.isoformat(sep=" "),
+                                "order_id": order.order_id,
+                                "side": order.side,
+                                "price": order.entry_price,
+                                "stop_loss": order.stop_loss,
+                                "take_profit": order.take_profit,
+                                "kind": order.kind,
+                                "reference_price": order.reference_price,
+                                "market_price": bar.open,
+                            }
+                        )
+
+                for evaluation in cycle.evaluations:
+                    record = {
+                        "as_of": when.isoformat(sep=" "),
+                        "market_price": bar.open,
+                        "cycle_id": cycle.cycle_id,
+                        **evaluation.to_dict(),
+                    }
+                    order = order_by_candidate.get(evaluation.candidate.key)
+                    record["ordered"] = order is not None
+                    record["order"] = order
+                    result.evaluations.append(record)
+
+        events = broker.process_bar(bar)
+        for fill in events.fills:
+            order_stats["filled"] += 1
+            pending_order = state.pending_orders.get(fill.order_id)
+            state.remove_order(fill.order_id)
+            if pending_order is not None:
+                _consume_line_credits(state, pending_order, settings)
+            result.order_events.append({"action": "FILLED", **fill.to_dict()})
+        for trade in events.exits:
+            record_trade(trade)
+
+        state.pending_orders = {
+            order.order_id: order for order in broker.pending_orders()
+        }
+        state.open_positions = {
+            position.ticket: position for position in broker.open_positions()
+        }
+
+        if broker.size():
+            result.equity_curve.append(
+                {
+                    "time": when.isoformat(sep=" "),
+                    "balance": round(broker.balance, 6),
+                    "equity": round(broker.equity(bar), 6),
+                    "open_positions": broker.size(),
+                }
+            )
+
+    # Flatten at the end of the data and cancel anything still pending.
+    last = base[-1]
+    for order in broker.pending_orders():
+        broker.cancel_order(order.order_id)
+        state.remove_order(order.order_id)
+        order_stats["cancelled_end_of_data"] += 1
+        result.order_events.append(
+            {
+                "action": "CANCELLED",
+                "time": last.open_time.isoformat(sep=" "),
+                "order_id": order.order_id,
+                "reason": "END_OF_DATA",
+            }
+        )
+    for trade in broker.close_all(last.close, last.open_time, "END_OF_DATA", candle=last, price_basis=ExitPriceBasis.CLOSE):
+        record_trade(trade)
+
+    result.ambiguous_details = list(broker.ambiguous_details)
+
+    accepted = sum(1 for record in result.evaluations if record["eligible"])
+    rule_counts = Counter(str(record["rule_reason"]) for record in result.evaluations)
+    blocker_counts = Counter(
+        blocker
+        for record in result.evaluations
+        for blocker in record.get("blockers", [])  # type: ignore[union-attr]
+    )
+    ordered = sum(1 for record in result.evaluations if record.get("ordered"))
+    years = max((base[-1].open_time - base[0].open_time).days / 365.25, 1e-9)
+
+    extra: dict[str, object] = {
+        "cycles": len(result.cycles),
+        "candidates": {
+            "total": len(result.evaluations),
+            "accepted": accepted,
+            "rejected": len(result.evaluations) - accepted,
+            "ordered": ordered,
+            "by_rule_reason": dict(sorted(rule_counts.items())),
+            "by_blocker": dict(sorted(blocker_counts.items())),
+        },
+        "orders": dict(order_stats),
+        "exits_by_reason": dict(sorted(exit_reasons.items())),
+        "ambiguous_executions": broker.ambiguous_executions,
+        "ambiguous_rate": (
+            round(broker.ambiguous_executions / len(result.trades), 4)
+            if result.trades
+            else None
+        ),
+        "gap_fills": broker.gap_fills,
+        "bars": len(base),
+        "years": round(years, 4),
+        "trades_per_year": (
+            round(len(result.trades) / years, 3) if years else None
+        ),
+        "same_bar_policy": settings.backtest.same_bar_policy,
+        "input_price_series": settings.backtest.input_price_series,
+        "cost_model": {
+            "spread_price": settings.costs.spread_price,
+            "spread_pips": (
+                round(settings.costs.spread_price / 0.10, 4)
+                if settings.costs.spread_price is not None
+                else None
+            ),
+            "commission_per_lot": settings.costs.commission_per_lot,
+            "slippage_price": settings.costs.slippage_price,
+            "swap": "unmodelled",
+        },
+    }
+    result.metrics = compute_metrics(
+        result.trades, initial_balance, result.equity_curve, extra=extra
+    )
+
+    warnings = list(result.warnings)
+    if result.missing_settings:
+        warnings.extend(
+            [
+                "Unresolved settings blocked execution for this run: "
+                + ", ".join(result.missing_settings),
+                "These figures are not a strategy performance estimate.",
+            ]
+        )
+    if any(trade.exit_reason == "END_OF_DATA" for trade in result.trades):
+        warnings.append(
+            "Positions still open at the end of the data were closed at the last close."
+        )
+    if exit_reasons.get("CYCLE_REFRESH"):
+        warnings.append(
+            "Positions were closed at a level refresh (the only implemented policy)."
+        )
+    if broker.ambiguous_executions:
+        warnings.append(
+            f"{broker.ambiguous_executions} execution(s) were ambiguous within a "
+            "single bar and were resolved conservatively as stop-loss first."
+        )
+    if not settings.costs.complete():
+        warnings.append(
+            "Cost model incomplete: results are cost-assumption-based, not a "
+            "broker-verified net result."
+        )
+    result.warnings = tuple(warnings)
+
+    broken = [
+        key
+        for key, value in result.metrics["reconciliation"].items()  # type: ignore[union-attr]
+        if key != "all_checks_pass" and not value
+    ]
+    if broken:
+        raise BacktestError(f"trade log does not reconcile: {broken}")
+    return result
+
+
+def evaluate_once(candles: Iterable[Candle], settings: Settings) -> BacktestResult:
+    """Convenience wrapper: run the replay and return its result."""
+    return run_simulation(list(candles), settings)
+
+
+TRADE_CSV_COLUMNS = [
+    "trade_number",
+    "cycle_id",
+    "order_id",
+    "candidate_key",
+    "kind",
+    "side",
+    "lot_size",
+    "monthly_level_id",
+    "weekly_level_id",
+    "reference_price",
+    "entry_time",
+    "entry_price",
+    "stop_loss",
+    "take_profit",
+    "exit_time",
+    "exit_price",
+    "exit_reason",
+    "gross_pnl",
+    "spread_cost",
+    "commission",
+    "slippage_cost",
+    "swap_cost",
+    "costs",
+    "net_pnl",
+    "outcome",
+    "ambiguous",
+    "duration_seconds",
+]
+
+EQUITY_CSV_COLUMNS = ["time", "balance", "equity", "drawdown", "drawdown_percent", "open_positions"]
+
+
+def write_trades_csv(trades: Sequence[ClosedTrade], path: str | Path) -> Path:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=TRADE_CSV_COLUMNS)
+        writer.writeheader()
+        for index, trade in enumerate(trades, start=1):
+            record = trade.to_dict()
+            record["trade_number"] = index
+            row = {}
+            for column in TRADE_CSV_COLUMNS:
+                value = record.get(column)
+                if isinstance(value, float):
+                    value = f"{value:.6f}"
+                row[column] = value
+            writer.writerow(row)
+    return target
+
+
+def write_equity_csv(curve: Sequence[dict[str, object]], path: str | Path) -> Path:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    peak = 0.0
+    with target.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=EQUITY_CSV_COLUMNS)
+        writer.writeheader()
+        for point in curve:
+            equity = float(point["equity"])
+            peak = max(peak, equity)
+            drawdown = peak - equity
+            writer.writerow(
+                {
+                    "time": point["time"],
+                    "balance": f"{float(point['balance']):.6f}",
+                    "equity": f"{equity:.6f}",
+                    "drawdown": f"{drawdown:.6f}",
+                    "drawdown_percent": f"{(drawdown / peak * 100.0) if peak else 0.0:.4f}",
+                    "open_positions": point.get("open_positions", 0),
+                }
+            )
+    return target

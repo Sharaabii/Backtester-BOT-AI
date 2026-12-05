@@ -1,0 +1,3 @@
+[console_scripts]
+xauusd-analyze-run = xauusd_bot.systems.analysis_cli:main
+xauusd-bot = xauusd_bot.main:main

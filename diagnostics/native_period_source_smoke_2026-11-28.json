@@ -1,0 +1,451 @@
+{
+  "bars": 30000,
+  "data_sources": {
+    "display_timezone": "Asia/Tehran",
+    "execution": {
+      "path": "/tmp/native-m15-smoke-4y_garzn/XAUUSD_15m_smoke.csv",
+      "role": "execution_only",
+      "sha256": "a709c183909d57d5dfcda0ed6cf21a64a6ed3d8ab30db744f1554a3b836992e3",
+      "timeframe": "M15"
+    },
+    "period_levels": {
+      "level_price_side": "BID",
+      "monthly": {
+        "bars": 262,
+        "first_available_at": "2005-02-01 00:00:00",
+        "first_period": "2005-01-01 00:00:00",
+        "last_available_at": "2026-11-01 00:00:00",
+        "last_period": "2026-10-01 00:00:00",
+        "path": "/mnt/data/Trading-Bot-V1.5-work/Trading-Bot-V1.5/data/XAUUSD_1M.csv",
+        "sha256": "acc3f4f956336c927beffd03a49326499ee9aa60ca1f655c7f5898d060bd3e67",
+        "timeframe": "MONTHLY"
+      },
+      "publication_rule": "period_end <= replay_time",
+      "source_mode": "native_timeframe_files",
+      "timestamp_timezone": "UTC",
+      "weekly": {
+        "bars": 1143,
+        "first_available_at": "2005-01-03 00:00:00",
+        "first_period": "2004-12-27 00:00:00",
+        "last_available_at": "2026-11-23 00:00:00",
+        "last_period": "2026-11-16 00:00:00",
+        "path": "/mnt/data/Trading-Bot-V1.5-work/Trading-Bot-V1.5/data/XAUUSD_1W.csv",
+        "sha256": "78034c94a5e8e319c92602a792e53698e92ad80dd931a580f45702233e8b840c",
+        "timeframe": "WEEKLY"
+      }
+    },
+    "session_timezone": "America/New_York",
+    "timestamp_convention": "source timestamps and engine clock are UTC; internal datetimes are naive UTC"
+  },
+  "elapsed_seconds": 2.406,
+  "end_utc": "2006-03-14 05:00:00",
+  "experimental": true,
+  "metrics": {
+    "ambiguous_executions": 0,
+    "ambiguous_rate": 0.0,
+    "annual": {
+      "2005": {
+        "gross_pnl": -25.507,
+        "losses": 11,
+        "net_pnl": -25.507,
+        "trades": 18,
+        "win_rate": 0.3889,
+        "wins": 7
+      },
+      "2006": {
+        "gross_pnl": -2.133,
+        "losses": 3,
+        "net_pnl": -2.133,
+        "trades": 7,
+        "win_rate": 0.5714,
+        "wins": 4
+      }
+    },
+    "average_duration_hours": 10.77,
+    "average_duration_seconds": 38772.0,
+    "average_loss": -3.537643,
+    "average_trade": -1.1056,
+    "average_win": 1.989727,
+    "bars": 30000,
+    "breakeven": 0,
+    "by_exit_reason": {
+      "EOD_SESSION_CLOSE": 18,
+      "STOP_LOSS": 5,
+      "TAKE_PROFIT": 2
+    },
+    "by_side": {
+      "BUY": {
+        "gross_pnl": -0.25,
+        "losses": 5,
+        "net_pnl": -0.25,
+        "profit_factor": 0.9795,
+        "trades": 10,
+        "win_rate": 0.5,
+        "wins": 5
+      },
+      "SELL": {
+        "gross_pnl": -27.39,
+        "losses": 9,
+        "net_pnl": -27.39,
+        "profit_factor": 0.2659,
+        "trades": 15,
+        "win_rate": 0.4,
+        "wins": 6
+      }
+    },
+    "candidates": {
+      "accepted": 422,
+      "by_blocker": {
+        "MONTHLY_ALREADY_USED": 1
+      },
+      "by_rule_reason": {
+        "AMBIGUOUS_CONFLUENCE": 216,
+        "REJECTED_STANDALONE_WEEKLY": 139,
+        "VALID_CONFLUENCE": 70,
+        "VALID_STANDALONE_MONTHLY": 353
+      },
+      "ordered": 183,
+      "rejected": 356,
+      "total": 778
+    },
+    "cost_breakdown": {
+      "commission": 0.0,
+      "slippage": 0.0,
+      "spread": 0.0,
+      "swap": 0.0
+    },
+    "cost_model": {
+      "account_assumptions": {
+        "contract_size_oz_per_lot": 100.0,
+        "currency": "USD",
+        "initial_balance": 10000.0,
+        "leverage_informational_only": 100.0,
+        "margin_simulation": "not_implemented"
+      },
+      "commission_per_lot_round_turn": null,
+      "rollover": {
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "swap_is_charged_only_when_position_existed_before_rollover": true,
+        "time": "17:00",
+        "timezone": "America/New_York",
+        "triple_swap_multiplier": 3.0,
+        "triple_swap_weekday": 2
+      },
+      "session_close": {
+        "buffer_minutes": 15,
+        "calendar": {
+          "buffer_minutes": 15,
+          "close_time": "17:00",
+          "daily_breaks": [],
+          "degraded_exit_allowed": true,
+          "early_closes": 246,
+          "explicit_entries": 0,
+          "holidays": 988,
+          "label": "SIMULATED / NOT VERIFIED AGAINST A REAL BROKER",
+          "max_quote_age_seconds": 0.0,
+          "open_time": "18:00",
+          "rule_years": [
+            2000,
+            2100
+          ],
+          "stale_quote_policy": "close_at_last_quote",
+          "timezone": "America/New_York",
+          "use_us_market_rules": true,
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "calendar_fingerprint": "3176c38d075cf1faa58129c324f94cc6c900385ceee64ac5490b25ca9ac304bc",
+        "close_days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "close_time": "17:00",
+        "data_gaps_without_position": 0,
+        "degraded_exit_dates": [],
+        "degraded_exits": 0,
+        "early_closes": 1,
+        "enabled": true,
+        "eod_aborts": 0,
+        "eod_events": 300,
+        "events_without_exposure": 232,
+        "flat_events": 68,
+        "max_quote_age_seconds": 0.0,
+        "open_time": "18:00",
+        "pending_cancelled": 151,
+        "positions_closed": 18,
+        "profile_note": "simulated flat-before-close schedule is enabled; schedule is not broker-verified",
+        "quote_age_seconds": {
+          "max": 0.0,
+          "non_zero": 0,
+          "samples": 300
+        },
+        "regular_closes": 299,
+        "stale_quote_policy": "close_at_last_quote",
+        "stale_quotes_rejected": 0,
+        "timezone": "America/New_York"
+      },
+      "slippage_price_per_market_exit": null,
+      "spread_application": "embedded_in_bid_ask_quotes_no_additional_charge",
+      "spread_pips_fallback": 3.0,
+      "spread_price_fallback": 0.3,
+      "swap": "unmodelled",
+      "swap_legacy_symmetric": null,
+      "swap_long_per_lot_per_night": null,
+      "swap_short_per_lot_per_night": null
+    },
+    "cycles": 71,
+    "entry_candle_policy": "conservative_no_entry_candle_tp",
+    "exits_by_reason": {
+      "EOD_SESSION_CLOSE": 18,
+      "STOP_LOSS": 5,
+      "TAKE_PROFIT": 2
+    },
+    "final_balance": 9972.36,
+    "gap_fills": 0,
+    "gross_profit": -27.64,
+    "initial_balance": 10000.0,
+    "input_price_series": "bid",
+    "largest_loss": -6.0,
+    "largest_win": 6.294,
+    "losses": 14,
+    "max_balance_drawdown": {
+      "amount": 43.507,
+      "percent": 0.4351
+    },
+    "max_consecutive_losses": 7,
+    "max_consecutive_wins": 4,
+    "max_drawdown": {
+      "amount": 43.507,
+      "percent": 0.4351
+    },
+    "max_equity_drawdown": {
+      "amount": 44.047,
+      "percent": 0.4404
+    },
+    "monthly": {
+      "2005-02": {
+        "gross_pnl": -10.52,
+        "losses": 3,
+        "net_pnl": -10.52,
+        "trades": 4,
+        "win_rate": 0.25,
+        "wins": 1
+      },
+      "2005-03": {
+        "gross_pnl": 0.063,
+        "losses": 0,
+        "net_pnl": 0.063,
+        "trades": 1,
+        "win_rate": 1.0,
+        "wins": 1
+      },
+      "2005-05": {
+        "gross_pnl": -1.227,
+        "losses": 1,
+        "net_pnl": -1.227,
+        "trades": 1,
+        "win_rate": 0.0,
+        "wins": 0
+      },
+      "2005-06": {
+        "gross_pnl": 0.364,
+        "losses": 1,
+        "net_pnl": 0.364,
+        "trades": 3,
+        "win_rate": 0.6667,
+        "wins": 2
+      },
+      "2005-07": {
+        "gross_pnl": -4.726,
+        "losses": 2,
+        "net_pnl": -4.726,
+        "trades": 3,
+        "win_rate": 0.3333,
+        "wins": 1
+      },
+      "2005-08": {
+        "gross_pnl": 2.292,
+        "losses": 0,
+        "net_pnl": 2.292,
+        "trades": 1,
+        "win_rate": 1.0,
+        "wins": 1
+      },
+      "2005-09": {
+        "gross_pnl": 0.714,
+        "losses": 0,
+        "net_pnl": 0.714,
+        "trades": 1,
+        "win_rate": 1.0,
+        "wins": 1
+      },
+      "2005-10": {
+        "gross_pnl": -6.801,
+        "losses": 2,
+        "net_pnl": -6.801,
+        "trades": 2,
+        "win_rate": 0.0,
+        "wins": 0
+      },
+      "2005-11": {
+        "gross_pnl": -4.008,
+        "losses": 1,
+        "net_pnl": -4.008,
+        "trades": 1,
+        "win_rate": 0.0,
+        "wins": 0
+      },
+      "2005-12": {
+        "gross_pnl": -1.658,
+        "losses": 1,
+        "net_pnl": -1.658,
+        "trades": 1,
+        "win_rate": 0.0,
+        "wins": 0
+      },
+      "2006-01": {
+        "gross_pnl": -18.0,
+        "losses": 3,
+        "net_pnl": -18.0,
+        "trades": 3,
+        "win_rate": 0.0,
+        "wins": 0
+      },
+      "2006-02": {
+        "gross_pnl": 12.294,
+        "losses": 0,
+        "net_pnl": 12.294,
+        "trades": 2,
+        "win_rate": 1.0,
+        "wins": 2
+      },
+      "2006-03": {
+        "gross_pnl": 3.573,
+        "losses": 0,
+        "net_pnl": 3.573,
+        "trades": 2,
+        "win_rate": 1.0,
+        "wins": 2
+      }
+    },
+    "net_profit": -27.64,
+    "orders": {
+      "cancelled_end_of_data": 0,
+      "cancelled_refresh": 7,
+      "cancelled_session_close": 151,
+      "eod_aborts": 0,
+      "eod_data_gap_no_position": 0,
+      "eod_degraded_exits": 0,
+      "eod_early": 1,
+      "eod_events": 300,
+      "eod_no_exposure": 232,
+      "eod_pending_cancelled": 151,
+      "eod_positions_closed": 18,
+      "eod_regular": 299,
+      "eod_stale_rejected": 0,
+      "expired_unfilled": 0,
+      "filled": 25,
+      "placed": 183,
+      "session_flat_events": 68,
+      "session_flat_positions_closed": 18
+    },
+    "profit_factor": 0.4419,
+    "profit_factor_defined": true,
+    "reconciliation": {
+      "all_checks_pass": true,
+      "costs_breakdown_matches_total": true,
+      "final_balance_matches_net": true,
+      "net_equals_gross_minus_costs": true,
+      "trades_match_outcomes": true
+    },
+    "replay": {
+      "levels_available_from_warmup": true,
+      "mode": "streaming",
+      "periods": {
+        "active_monthly_period": "2006-02",
+        "active_weekly_period": "2006-W10",
+        "execution_candles_ignored": 30000,
+        "execution_candles_used_for_levels": 0,
+        "metadata": {
+          "level_price_side": "BID",
+          "monthly": {
+            "bars": 262,
+            "first_available_at": "2005-02-01 00:00:00",
+            "first_period": "2005-01-01 00:00:00",
+            "last_available_at": "2026-11-01 00:00:00",
+            "last_period": "2026-10-01 00:00:00",
+            "path": "/mnt/data/Trading-Bot-V1.5-work/Trading-Bot-V1.5/data/XAUUSD_1M.csv",
+            "sha256": "acc3f4f956336c927beffd03a49326499ee9aa60ca1f655c7f5898d060bd3e67",
+            "timeframe": "MONTHLY"
+          },
+          "publication_rule": "period_end <= replay_time",
+          "source_mode": "native_timeframe_files",
+          "timestamp_timezone": "UTC",
+          "weekly": {
+            "bars": 1143,
+            "first_available_at": "2005-01-03 00:00:00",
+            "first_period": "2004-12-27 00:00:00",
+            "last_available_at": "2026-11-23 00:00:00",
+            "last_period": "2026-11-16 00:00:00",
+            "path": "/mnt/data/Trading-Bot-V1.5-work/Trading-Bot-V1.5/data/XAUUSD_1W.csv",
+            "sha256": "78034c94a5e8e319c92602a792e53698e92ad80dd931a580f45702233e8b840c",
+            "timeframe": "WEEKLY"
+          }
+        },
+        "published": {
+          "MONTHLY": 14,
+          "WEEKLY": 63
+        }
+      },
+      "warmup_bars": 0
+    },
+    "return_percent": -0.2764,
+    "reward_to_risk": 0.562444,
+    "same_bar": {
+      "entry_candle_closes": 0,
+      "entry_candle_sl_exits": 0,
+      "later_candle_exits": 25,
+      "positions_deferred_to_next_candle": 25,
+      "tp_touches_not_credited": 0
+    },
+    "same_bar_policy": "stop_first",
+    "total_costs": 0.0,
+    "trades": 25,
+    "trades_per_year": 20.991,
+    "warmup_bars": 0,
+    "win_rate": 0.44,
+    "wins": 11,
+    "years": 1.191
+  },
+  "missing_settings": [],
+  "performance_valid": true,
+  "run_label": "native-period-smoke-30000-bars",
+  "start_utc": "2005-01-02 21:00:00",
+  "status": "COMPLETED",
+  "trades": 25,
+  "warnings": [
+    "Commission is NOT modelled (no broker schedule configured).",
+    "Slippage is NOT modelled (assumed zero on market exits).",
+    "Swap is NOT modelled.",
+    "Session close is enforced using a HYPOTHETICAL broker-simulation schedule, not verified broker hours.",
+    "Historical Bid and Ask OHLC are used directly: the spread is embedded in those quotes and the configured fixed spread is never charged a second time.",
+    "Cost model incomplete: results are cost-assumption-based, not a broker-verified net result.",
+    "Session calendar is SIMULATED / NOT VERIFIED AGAINST A REAL BROKER.",
+    "Holiday and early-close dates are generated from rule-based US market assumptions, not from a broker schedule; confirm them before live use.",
+    "Stale-quote policy 'close_at_last_quote' is enabled: when a flatten deadline has no quote inside the maximum age and a position is still open, it is closed at the newest earlier Bid/Ask quote and the exit is flagged as degraded. That is a manual-backtest approximation, not an exact deadline fill."
+  ]
+}

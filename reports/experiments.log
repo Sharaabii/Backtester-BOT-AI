@@ -1,0 +1,105 @@
+[1/27] development dev|tol=20|ref=monthly|own=monthly
+[2/27] development dev|tol=20|ref=monthly|own=weekly
+[3/27] development dev|tol=20|ref=monthly|own=both
+[4/27] development dev|tol=20|ref=weekly|own=monthly
+[5/27] development dev|tol=20|ref=weekly|own=weekly
+[6/27] development dev|tol=20|ref=weekly|own=both
+[7/27] development dev|tol=20|ref=midpoint|own=monthly
+[8/27] development dev|tol=20|ref=midpoint|own=weekly
+[9/27] development dev|tol=20|ref=midpoint|own=both
+[10/27] development dev|tol=25|ref=monthly|own=monthly
+[11/27] development dev|tol=25|ref=monthly|own=weekly
+[12/27] development dev|tol=25|ref=monthly|own=both
+[13/27] development dev|tol=25|ref=weekly|own=monthly
+[14/27] development dev|tol=25|ref=weekly|own=weekly
+[15/27] development dev|tol=25|ref=weekly|own=both
+[16/27] development dev|tol=25|ref=midpoint|own=monthly
+[17/27] development dev|tol=25|ref=midpoint|own=weekly
+[18/27] development dev|tol=25|ref=midpoint|own=both
+[19/27] development dev|tol=30|ref=monthly|own=monthly
+[20/27] development dev|tol=30|ref=monthly|own=weekly
+[21/27] development dev|tol=30|ref=monthly|own=both
+[22/27] development dev|tol=30|ref=weekly|own=monthly
+[23/27] development dev|tol=30|ref=weekly|own=weekly
+[24/27] development dev|tol=30|ref=weekly|own=both
+[25/27] development dev|tol=30|ref=midpoint|own=monthly
+[26/27] development dev|tol=30|ref=midpoint|own=weekly
+[27/27] development dev|tol=30|ref=midpoint|own=both
+validation val|tol=30|ref=weekly|own=weekly
+validation val|tol=25|ref=weekly|own=weekly
+validation val|tol=20|ref=weekly|own=weekly
+validation val|tol=25|ref=monthly|own=both
+validation val|tol=20|ref=weekly|own=both
+out-of-sample oos|tol=30|ref=weekly|own=weekly
+cost sensitivity cost|spread=0
+cost sensitivity cost|spread=0.2
+cost sensitivity cost|spread=0.3
+cost sensitivity cost|spread=0.5
+cost sensitivity cost|spread=0.8
+
+=== Development grid (exploratory, not approved) ===
+confluence_tolerance_pips  confluence_entry_reference  line_credit_ownership  trades  win_rate  gross_profit  total_costs  net_profit  profit_factor  max_balance_drawdown
+-------------------------  --------------------------  ---------------------  ------  --------  ------------  -----------  ----------  -------------  --------------------
+20.00                      monthly                     monthly                697     0.46      -95.01        209.10       -304.11     0.86           316.11              
+20.00                      monthly                     weekly                 794     0.46      -105.25       238.20       -343.45     0.86           354.65              
+20.00                      monthly                     both                   695     0.46      -83.61        208.50       -292.11     0.86           304.11              
+20.00                      weekly                      monthly                695     0.46      -33.45        208.50       -241.95     0.89           254.78              
+20.00                      weekly                      weekly                 794     0.47      22.03         238.20       -216.17     0.91           344.8               
+20.00                      weekly                      both                   695     0.46      -24.18        208.50       -232.68     0.89           250.87              
+20.00                      midpoint                    monthly                696     0.46      -71.34        208.80       -280.14     0.87           292.97              
+20.00                      midpoint                    weekly                 793     0.46      -29.55        237.90       -267.45     0.89           342.94              
+20.00                      midpoint                    both                   695     0.46      -64.64        208.50       -273.14     0.87           285.97              
+25.00                      monthly                     monthly                667     0.46      -36.52        200.10       -236.62     0.88           260.62              
+25.00                      monthly                     weekly                 770     0.46      -20.65        231.00       -251.65     0.89           277.34              
+25.00                      monthly                     both                   665     0.46      -25.12        199.50       -224.62     0.89           248.62              
+25.00                      weekly                      monthly                668     0.46      -42.07        200.40       -242.47     0.88           273.3               
+25.00                      weekly                      weekly                 770     0.47      40.73         231.00       -190.27     0.92           300.17              
+25.00                      weekly                      both                   665     0.46      -48.97        199.50       -248.47     0.88           279.3               
+25.00                      midpoint                    monthly                667     0.45      -140.35       200.10       -340.45     0.83           371.28              
+25.00                      midpoint                    weekly                 768     0.46      -41.33        230.40       -271.73     0.88           320.83              
+25.00                      midpoint                    both                   664     0.45      -147.25       199.20       -346.45     0.83           377.28              
+30.00                      monthly                     monthly                637     0.45      -86.50        191.10       -277.60     0.86           302.43              
+30.00                      monthly                     weekly                 712     0.45      -89.90        213.60       -303.50     0.86           303.5               
+30.00                      monthly                     both                   636     0.45      -80.80        190.80       -271.60     0.86           296.43              
+30.00                      weekly                      monthly                641     0.46      -52.56        192.30       -244.86     0.88           263.69              
+30.00                      weekly                      weekly                 718     0.47      50.11         215.40       -165.29     0.92           224.8               
+30.00                      weekly                      both                   639     0.46      -65.16        191.70       -256.86     0.87           275.69              
+30.00                      midpoint                    monthly                634     0.44      -175.67       190.20       -365.87     0.82           383.87              
+30.00                      midpoint                    weekly                 709     0.45      -100.23       212.70       -312.93     0.86           324.93              
+30.00                      midpoint                    both                   632     0.44      -188.27       189.60       -377.87     0.81           395.87              
+
+=== Validation shortlist ===
+confluence_tolerance_pips  confluence_entry_reference  line_credit_ownership  trades  win_rate  gross_profit  total_costs  net_profit  profit_factor  max_balance_drawdown
+-------------------------  --------------------------  ---------------------  ------  --------  ------------  -----------  ----------  -------------  --------------------
+30.00                      weekly                      weekly                 324     0.46      -54.82        97.20        -152.02     0.85           188.52              
+25.00                      weekly                      weekly                 367     0.46      -72.76        110.10       -182.86     0.84           229.68              
+20.00                      weekly                      weekly                 404     0.46      -95.35        121.20       -216.55     0.83           255.64              
+25.00                      monthly                     both                   340     0.44      -136.09       102.00       -238.09     0.79           259.18              
+20.00                      weekly                      both                   365     0.46      -75.22        109.50       -184.72     0.84           229.81              
+
+=== Selected on validation (in-sample choice) ===
+confluence_tolerance_pips  confluence_entry_reference  line_credit_ownership  trades  win_rate  gross_profit  total_costs  net_profit  profit_factor  max_balance_drawdown
+-------------------------  --------------------------  ---------------------  ------  --------  ------------  -----------  ----------  -------------  --------------------
+30.00                      weekly                      weekly                 324     0.46      -54.82        97.20        -152.02     0.85           188.52              
+
+=== Out-of-sample (reported once) ===
+confluence_tolerance_pips  confluence_entry_reference  line_credit_ownership  trades  win_rate  gross_profit  total_costs  net_profit  profit_factor  max_balance_drawdown
+-------------------------  --------------------------  ---------------------  ------  --------  ------------  -----------  ----------  -------------  --------------------
+30.00                      weekly                      weekly                 498     0.51      170.69        149.40       21.29       1.01           163.98              
+
+=== Cost sensitivity (development, selected combination) ===
+spread_price  trades  win_rate  gross_profit  net_profit  profit_factor
+------------  ------  --------  ------------  ----------  -------------
+0.00          721     0.50      86.40         86.40       1.04         
+0.20          719     0.48      21.35         -122.45     0.94         
+0.30          718     0.47      50.11         -165.29     0.92         
+0.50          716     0.45      -29.52        -387.52     0.83         
+0.80          709     0.41      -112.02       -679.22     0.72         
+
+Notes:
+  - These are exploratory experiments on real historical data. No combination is an approved strategy until the three decisions are confirmed by the strategy owner.
+  - Ranking uses the development period only. The shortlist is then confirmed on the validation period, and the out-of-sample period is reported once for the single combination that won validation.
+  - Selecting the best of many combinations and then reporting that same period is in-sample optimisation, not independent evidence.
+  - 0 of 5 shortlisted combinations were net-positive in validation; parameter stability is judged from the full grid, not from the winner.
+
+JSON report written to reports\experiments.json

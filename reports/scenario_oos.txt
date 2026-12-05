@@ -1,0 +1,51 @@
+Backtest XAUUSD  2020-01-02 06:00:00 -> 2026-01-30 23:55:00
+Base candles: 421365  (6.08 years)  cycles: 353
+
+--- P/L ---
+Initial balance        10,000.00
+Final balance          10,021.29
+Gross P/L              170.69
+Total costs            149.40  {'spread': 149.4, 'commission': 0.0, 'slippage': 0.0, 'swap': 0.0}
+Net P/L                21.29
+Return                 0.21 %
+
+--- Trades ---
+Trades 498  wins 252  losses 246  breakeven 0
+Win rate               0.51
+Average win / loss     5.92 / -5.97
+Reward to risk         0.99
+Profit factor          1.01
+Largest win / loss     6.03 / -7.07
+Consecutive wins/loss  11 / 8
+Average duration (h)   4.16
+Trades per year        81.93
+
+--- Risk ---
+Max balance drawdown   {'amount': 163.98, 'percent': 1.6378}
+Max equity drawdown    {'amount': 166.71, 'percent': 1.665}
+Ambiguous executions   16  (rate 0.03)
+
+--- Activity ---
+Candidates             {'total': 5432, 'accepted': 2901, 'rejected': 2531, 'ordered': 1002, 'by_rule_reason': {'AMBIGUOUS_CONFLUENCE': 83, 'REJECTED_STANDALONE_WEEKLY': 2255, 'VALID_CONFLUENCE': 753, 'VALID_STANDALONE_MONTHLY': 2341}, 'by_blocker': {'MONTHLY_ALREADY_USED': 185, 'WEEKLY_ALREADY_USED': 8}}
+Orders                 {'placed': 1002, 'filled': 498, 'cancelled_refresh': 502, 'cancelled_end_of_data': 2, 'expired_unfilled': 0}
+Exits                  {'CYCLE_REFRESH': 9, 'STOP_LOSS': 244, 'TAKE_PROFIT': 245}
+
+--- Long / short ---
+  BUY: {'trades': 240, 'wins': 124, 'losses': 116, 'net_pnl': 46.37, 'gross_pnl': 118.37, 'win_rate': 0.5167, 'profit_factor': 1.0666}
+  SELL: {'trades': 258, 'wins': 128, 'losses': 130, 'net_pnl': -25.08, 'gross_pnl': 52.32, 'win_rate': 0.4961, 'profit_factor': 0.9676}
+
+Reconciliation: {'trades_match_outcomes': True, 'final_balance_matches_net': True, 'net_equals_gross_minus_costs': True, 'costs_breakdown_matches_total': True, 'all_checks_pass': True}
+
+Warnings:
+  - Commission is NOT modelled (no broker schedule configured).
+  - Slippage is NOT modelled (assumed zero on market exits).
+  - Swap is NOT modelled.
+  - The overnight-flat rule was NOT simulated: broker server timezone and market close schedule are not established.
+  - The CSV is treated as BID; the ask side is reconstructed with the configured fixed spread.
+  - Positions were closed at a level refresh (the only implemented policy).
+  - 16 execution(s) were ambiguous within a single bar and were resolved conservatively as stop-loss first.
+  - Cost model incomplete: results are cost-assumption-based, not a broker-verified net result.
+
+JSON report written to reports\scenario_oos.json
+Trade log written to reports\scenario_oos_trades.csv (498 rows)
+Equity curve written to reports\scenario_oos_equity.csv (20547 rows)

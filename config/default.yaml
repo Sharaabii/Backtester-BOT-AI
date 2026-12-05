@@ -1,0 +1,121 @@
+# XAUUSD Bot V1 - default configuration
+#
+# Values marked UNSET are deliberate. They are policy decisions that have not
+# been approved. While they are null the bot still calculates levels and shows
+# candidates, but it refuses to build orders that depend on them.
+#
+# Pip convention (fixed, not configurable): 1 XAUUSD pip = 0.10 price units.
+# 10 pips = 1.00 price unit.
+
+instrument: XAUUSD
+# Broker price precision is unverified; used only for rounding order prices.
+price_decimals: 2
+
+data:
+  # M15 is retained solely as the intraday execution feed for bid/ask fills,
+  # SL/TP and EOD quote handling. It is never aggregated to draw period levels.
+  base_csv: data/XAUUSD_15m.csv
+  base_timeframe: M15
+
+  # Native source candles for strategy levels. Monthly levels are built only
+  # from XAUUSD_1M.csv and Weekly levels only from XAUUSD_1W.csv.
+  # The 4H dataset is intentionally not referenced by the active pipeline.
+  monthly_levels_csv: data/XAUUSD_1M.csv
+  weekly_levels_csv: data/XAUUSD_1W.csv
+  # Explicitly disable the old M15->Monthly/Weekly aggregation route.
+  legacy_period_aggregation_enabled: false
+
+  # CSV timestamps and engine calculations remain canonical UTC. CLI/UI times
+  # and human-readable reports are displayed in Iran Standard Time.
+  display_timezone: Asia/Tehran
+
+account:
+  # Accounting balance only. No margin or leverage model is implemented.
+  initial_balance: 10000.0
+  # Assumed standard contract size (ounces per lot). Must be verified against
+  # the broker before any live use.
+  contract_size: 100.0
+
+orders:
+  lot_size: 0.01
+  buy_offset_price: 0.50   # BUY limit is placed 0.50 ABOVE its reference line
+  sell_offset_price: 0.50  # SELL limit is placed 0.50 BELOW its reference line
+  stop_loss_pips: 60.0     # 60 pips = 6.00 price units
+  take_profit_pips: 60.0   # 60 pips = 6.00 price units
+  max_pending_orders: 4    # combined pending orders
+  max_open_positions: 2
+
+strategy:
+  # UNSET - maximum line-to-line distance (in pips) for Monthly/Weekly overlap.
+  # This is a distance, not a total zone width. Do not guess a default.
+  confluence_tolerance_pips:
+
+  # Legacy compatibility fields only. Entry reference is automatic First-Touch
+  # (BUY highest eligible line; SELL lowest eligible line). A confluence fill
+  # consumes both member-line credits for the filled direction. These keys are
+  # retained as null for old-config compatibility and are ignored by execution.
+  confluence_entry_reference:
+  line_credit_ownership:
+
+  # Optional restriction. null = both sides permitted. Direction is always
+  # derived from the market: levels above the market produce SELL limits and
+  # levels below the market produce BUY limits (confirmed rule).
+  order_sides:
+
+  # Confirmed: a refresh cancels every pending order and closes every open
+  # position. 'keep_open' is deliberately not implemented.
+  refresh_position_policy: close_all
+
+execution:
+  # simulation = backtest / paper replay only. live additionally needs
+  # LIVE_TRADING_ENABLED=true in the environment and a verified MT5 terminal.
+  mode: simulation
+  live_trading_enabled: false
+
+  # Base YAML does not claim a broker schedule. Production simulation commands
+  # apply the separately saved, visibly hypothetical broker profile from
+  # state/broker_simulation_profile.json (or its in-memory default). The V1
+  # overnight-flat rule is enforced using that editable simulation schedule;
+  # this YAML is not modified by the profile panel.
+  eod_close_enabled: false
+  broker_server_timezone:
+  broker_server_close_time:
+
+  mt5:
+    symbol: XAUUSD
+    path:
+    magic: 0
+
+costs:
+  # Fallback scenario spread for single-price datasets only. The primary M15
+  # dataset carries separate Bid and Ask OHLC; its spread is embedded in those
+  # quotes and this value is not added a second time. Not broker-verified.
+  spread_price: 0.30
+  # No broker fee schedule is known. null = not modelled (reported as such).
+  commission_per_lot:
+  # No slippage statistics are available. null = not modelled.
+  slippage_price:
+  # Swap requires a session calendar and broker rates; never modelled here.
+  swap_per_lot_per_night:
+
+backtest:
+  # Chronological protocol. Periods must not overlap; selection happens on
+  # development, confirmation on validation, and out_of_sample is reported once.
+  development_start: "2005-01-01"
+  development_end: "2014-12-31"
+  validation_start: "2015-01-01"
+  validation_end: "2019-12-31"
+  out_of_sample_start: "2020-01-01"
+  out_of_sample_end: "2026-01-30"
+
+  # Conservative rule when one bar contains both the stop and the target.
+  same_bar_policy: stop_first
+
+  # Quote side for legacy single-price datasets. Primary Bid/Ask M15 input
+  # uses both sides directly and does not add costs.spread_price again.
+  input_price_series: bid
+
+  # Baseline YAML only. Replay commands apply a separate hypothetical broker
+  # simulation profile per run; its session schedule is explicitly unverified.
+  overnight_rule: disabled
+  overnight_rule_reason: "broker server timezone and market close schedule are not established"
